@@ -50,6 +50,19 @@ namespace cytnx {
         EXPECT_TRUE(AreNearlyEqTensor(net.Launch().get_block(), utdnAns.get_block(), 1e-12));
       }
 
+      // A copied Network shares the original's implementation, including the cuTensorNet
+      // session of setOrder(true, ""); launching through either handle must keep working.
+      TEST_F(NetworkTest, GpuNetworkDenseFindOptimalCopy) {
+        auto net = Network();
+        net.FromString({"A: a,b,c", "B: c,d", "C: d,e", "TOUT: a,b;e"});
+        net.PutUniTensors({"A", "B", "C"}, {utdnA, utdnB, utdnC});
+        net.setOrder(true, "");
+        Network copy = net;
+        EXPECT_TRUE(AreNearlyEqTensor(copy.Launch().get_block(), utdnAns.get_block(), 1e-12));
+        EXPECT_TRUE(AreNearlyEqTensor(net.Launch().get_block(), utdnAns.get_block(), 1e-12));
+        EXPECT_TRUE(AreNearlyEqTensor(copy.Launch().get_block(), utdnAns.get_block(), 1e-12));
+      }
+
       TEST_F(NetworkTest, GpuNetworkDenseOrderLine) {
         auto net = Network();
         net.FromString({"A: a,b,c", "B: c,d", "C: d,e", "ORDER:(A,(B,C))", "TOUT: a,b;e"});
