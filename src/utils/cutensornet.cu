@@ -48,6 +48,34 @@ namespace cytnx {
                           cudaGetErrorString(err));                                                \
       };
 
+  namespace {
+    // Owns one cuTensorNet handle that lives within a single function and destroys it on every
+    // exit path. Destruction cannot throw, so a failed destroy is only reported.
+    template <typename Handle, cutensornetStatus_t (*Destroy)(Handle)>
+    class ScopedHandle {
+     public:
+      ScopedHandle() = default;
+      ScopedHandle(const ScopedHandle &) = delete;
+      ScopedHandle &operator=(const ScopedHandle &) = delete;
+      ~ScopedHandle() {
+        if (handle_ != nullptr) WARN_ON_ERROR(Destroy(handle_));
+      }
+
+      // Address for the cutensornetCreate* call that fills the handle.
+      Handle *put() { return &handle_; }
+      Handle get() const { return handle_; }
+
+     private:
+      Handle handle_ = nullptr;
+    };
+
+    using ScopedOptimizerConfig = ScopedHandle<cutensornetContractionOptimizerConfig_t,
+                                               cutensornetDestroyContractionOptimizerConfig>;
+    using ScopedAutotunePreference = ScopedHandle<cutensornetContractionAutotunePreference_t,
+                                                  cutensornetDestroyContractionAutotunePreference>;
+    using ScopedSliceGroup = ScopedHandle<cutensornetSliceGroup_t, cutensornetDestroySliceGroup>;
+  }  // namespace
+
   struct GPUTimer {
     GPUTimer(cudaStream_t stream) : stream_(stream) {
       cudaEventCreate(&start_);
@@ -79,14 +107,9 @@ namespace cytnx {
   // Everything is released in reverse order of creation; the handle goes after all objects that
   // were created through it.
   cutensornet::~cutensornet() {
-    if (sliceGroup != nullptr) WARN_ON_ERROR(cutensornetDestroySliceGroup(sliceGroup));
-    if (autotunePref != nullptr)
-      WARN_ON_ERROR(cutensornetDestroyContractionAutotunePreference(autotunePref));
     if (plan != nullptr) WARN_ON_ERROR(cutensornetDestroyContractionPlan(plan));
     if (workDesc != nullptr) WARN_ON_ERROR(cutensornetDestroyWorkspaceDescriptor(workDesc));
     if (work != nullptr) WARN_ON_CUDA_ERROR(cudaFree(work));
-    if (optimizerConfig != nullptr)
-      WARN_ON_ERROR(cutensornetDestroyContractionOptimizerConfig(optimizerConfig));
     if (ownsOptimizerInfo && optimizerInfo != nullptr)
       WARN_ON_ERROR(cutensornetDestroyContractionOptimizerInfo(optimizerInfo));
     if (descNet != nullptr) WARN_ON_ERROR(cutensornetDestroyNetworkDescriptor(descNet));
@@ -299,22 +322,20 @@ namespace cytnx {
   }
 
   void cutensornet::findOptimalOrder() {
-    HANDLE_ERROR(cutensornetCreateContractionOptimizerConfig(handle, &optimizerConfig));
+    ScopedOptimizerConfig optimizerConfig;
+    HANDLE_ERROR(cutensornetCreateContractionOptimizerConfig(handle, optimizerConfig.put()));
 
     HANDLE_ERROR(cutensornetContractionOptimizerConfigSetAttribute(
-      handle, optimizerConfig, CUTENSORNET_CONTRACTION_OPTIMIZER_CONFIG_HYPER_NUM_SAMPLES,
+      handle, optimizerConfig.get(), CUTENSORNET_CONTRACTION_OPTIMIZER_CONFIG_HYPER_NUM_SAMPLES,
       &num_hypersamples,
       sizeof(num_hypersamples)));  // OptimizerConfig means the pathfinder's config.
 
     createOptimizerInfo();
 
-    HANDLE_ERROR(cutensornetContractionOptimize(handle, descNet, optimizerConfig, workspaceLimit,
-                                                optimizerInfo));
+    HANDLE_ERROR(cutensornetContractionOptimize(handle, descNet, optimizerConfig.get(),
+                                                workspaceLimit, optimizerInfo));
 
     if (verbose) printf("Found an optimized contraction path using cuTensorNet optimizer\n");
-
-    HANDLE_ERROR(cutensornetDestroyContractionOptimizerConfig(optimizerConfig));
-    optimizerConfig = nullptr;
   }
 
   void cutensornet::createOptimizerInfo() {
@@ -348,17 +369,16 @@ namespace cytnx {
   }
 
   void cutensornet::autotune() {
-    HANDLE_ERROR(cutensornetCreateContractionAutotunePreference(handle, &autotunePref));
+    ScopedAutotunePreference autotunePref;
+    HANDLE_ERROR(cutensornetCreateContractionAutotunePreference(handle, autotunePref.put()));
     HANDLE_ERROR(cutensornetContractionAutotunePreferenceSetAttribute(
-      handle, autotunePref, CUTENSORNET_CONTRACTION_AUTOTUNE_MAX_ITERATIONS,
+      handle, autotunePref.get(), CUTENSORNET_CONTRACTION_AUTOTUNE_MAX_ITERATIONS,
       &numAutotuningIterations, sizeof(numAutotuningIterations)));
 
     // Modify the plan again to find the best pair-wise contractions
     HANDLE_ERROR(cutensornetContractionAutotune(handle, plan, rawDataIn_d.data(), R_d, workDesc,
-                                                autotunePref, stream));
+                                                autotunePref.get(), stream));
 
-    HANDLE_ERROR(cutensornetDestroyContractionAutotunePreference(autotunePref));
-    autotunePref = nullptr;
     if (verbose)
       printf("Created a contraction plan for cuTensorNet and optionally auto-tuned it\n");
   }
@@ -367,7 +387,8 @@ namespace cytnx {
     HANDLE_ERROR(cutensornetContractionOptimizerInfoGetAttribute(
       handle, optimizerInfo, CUTENSORNET_CONTRACTION_OPTIMIZER_INFO_NUM_SLICES, &numSlices,
       sizeof(numSlices)));
-    HANDLE_ERROR(cutensornetCreateSliceGroupFromIDRange(handle, 0, numSlices, 1, &sliceGroup));
+    ScopedSliceGroup sliceGroup;
+    HANDLE_ERROR(cutensornetCreateSliceGroupFromIDRange(handle, 0, numSlices, 1, sliceGroup.put()));
 
     HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     GPUTimer timer{stream};
@@ -384,8 +405,8 @@ namespace cytnx {
     // HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     HANDLE_ERROR(cutensornetContractSlices(
       handle, plan, rawDataIn_d.data(), R_d, accumulateOutput, workDesc,
-      sliceGroup,  // alternatively, nullptr can also be used to contract over all
-                   // slices instead of specifying a sliceGroup object
+      sliceGroup.get(),  // alternatively, nullptr can also be used to contract over all
+                         // slices instead of specifying a sliceGroup object
       stream));
     HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     // Synchronize and measure best timing
@@ -402,8 +423,6 @@ namespace cytnx {
       printf("Number of tensor network slices = %ld\n", numSlices);
       printf("Tensor network contraction time (ms) = %.3f\n", minTimeCUTENSORNET * 1000.f);
     }
-    HANDLE_ERROR(cutensornetDestroySliceGroup(sliceGroup));
-    sliceGroup = nullptr;
   }
 
   void cutensornet::QueryFlopCount() {

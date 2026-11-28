@@ -56,9 +56,6 @@ namespace cytnx {
     std::size_t freeMem, totalMem;
     uint64_t workspaceLimit;
 
-    // optimizer config
-    cutensornetContractionOptimizerConfig_t optimizerConfig = nullptr;
-
     // number of hypersamples
     int32_t num_hypersamples = 8;
 
@@ -80,11 +77,7 @@ namespace cytnx {
     cutensornetContractionPlan_t plan = nullptr;
 
     // auto tune
-    cutensornetContractionAutotunePreference_t autotunePref = nullptr;
     int numAutotuningIterations = 5;  // may be 0
-
-    // Create a cutensornetSliceGroup_t object from a range of slice IDs
-    cutensornetSliceGroup_t sliceGroup{};
 
     // input datas
     int32_t numInputs;
