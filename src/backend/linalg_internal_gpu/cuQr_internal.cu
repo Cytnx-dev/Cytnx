@@ -247,6 +247,8 @@ namespace cytnx {
                       "\n");
       cytnx_error_msg(Q.device() != in.device() || R.device() != in.device(),
                       "[cuQr] Q and R must be on the same device as the input.%s", "\n");
+      cytnx_error_msg(!Q.is_contiguous() || !R.is_contiguous(),
+                      "[cuQr] Q and R must be contiguous.%s", "\n");
 
       std::visit(
         [&](auto in_ptr) {
