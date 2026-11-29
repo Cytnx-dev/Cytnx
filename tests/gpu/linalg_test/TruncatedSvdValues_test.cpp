@@ -340,9 +340,6 @@ namespace cytnx {
       }
 
       TEST(RsvdValues, GpuProjectedLowRank) {
-#ifndef UNI_CUQUANTUM
-        GTEST_SKIP() << "GPU randomized SVD dense tests require cuQuantum-enabled GPU QR support.";
-#endif
         {
           SCOPED_TRACE("Float");
           check_projected_rsvd<cytnx_float>();
