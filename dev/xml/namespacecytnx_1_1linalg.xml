@@ -5751,7 +5751,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 <parametername direction="in">throw_excp</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Whether to throw exception when error occurs in Tridiag internal function </para>
+<para>has no effect and is kept for source compatibility. A failing LAPACK call always raises a <ref refid="classcytnx_1_1error" kindref="compound">cytnx::error</ref> (a std::logic_error) that names the routine and its INFO value. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -5765,7 +5765,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2678" column="17" declfile="include/linalg.hpp" declline="2678" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2680" column="17" declfile="include/linalg.hpp" declline="2680" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1af116da0421730edbcba17cda953f13b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -5831,7 +5831,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2701" column="12" declfile="include/linalg.hpp" declline="2701" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="2703" column="12" declfile="include/linalg.hpp" declline="2703" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1ae1c7e52ab3ee393428ff6fb4f087425c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -5858,7 +5858,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2714" column="12" declfile="include/linalg.hpp" declline="2714" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="2716" column="12" declfile="include/linalg.hpp" declline="2716" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a0d4b1c10f01b98fd738af6ac3abd7021" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -5922,7 +5922,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2731" column="12" declfile="include/linalg.hpp" declline="2731" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="2733" column="12" declfile="include/linalg.hpp" declline="2733" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a07b223a17f1b1daa8de5ad1e9dc1dd34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -5956,7 +5956,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2743" column="12" declfile="include/linalg.hpp" declline="2743" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="2745" column="12" declfile="include/linalg.hpp" declline="2745" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1ade270f8949237b46ed3e3aba5a665dac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -6116,7 +6116,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2792" column="17" declfile="include/linalg.hpp" declline="2792" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2794" column="17" declfile="include/linalg.hpp" declline="2794" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a7752089c2bce2abb7bdfedcc96b3e859" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> &gt;</type>
@@ -6277,7 +6277,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2853" column="17" declfile="include/linalg.hpp" declline="2853" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2855" column="17" declfile="include/linalg.hpp" declline="2855" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a91b798c44c9479338b03e13f73284b3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -6360,7 +6360,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 </parameternamelist>
 <parameterdescription>
 <para><parblock><para>the desired Lanczos method to use, the supported options are:</para>
-<para><bold>&apos;ER&apos;</bold> : explicitly restarted Lanczos <bold>&apos;Gnd&apos;</bold> : naive Lanczos</para>
+<para><bold>&apos;ER&apos;</bold> : explicitly restarted Lanczos <bold>&apos;Gnd&apos;</bold> : naive Lanczos (see <ref refid="namespacecytnx_1_1linalg_1ae1d138b06f259478aa7f4276ebba9430" kindref="member">Lanczos_Gnd()</ref> / <ref refid="namespacecytnx_1_1linalg_1ac1834487d31858f1ae3c248abb4b412f" kindref="member">Lanczos_Gnd_Ut()</ref> for when it stops and what it returns)</para>
 <para></para>
 </parblock></para>
 </parameterdescription>
@@ -6432,7 +6432,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2892" column="17" declfile="include/linalg.hpp" declline="2892" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2895" column="17" declfile="include/linalg.hpp" declline="2895" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a61bbd603fe43d009deca4e5f11d2368a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -6589,7 +6589,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2937" column="17" declfile="include/linalg.hpp" declline="2937" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2940" column="17" declfile="include/linalg.hpp" declline="2940" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a095ddd1c9cb78bd9a4a9895c6dd6f46b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> &gt;</type>
@@ -6747,7 +6747,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="2989" column="17" declfile="include/linalg.hpp" declline="2989" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="2992" column="17" declfile="include/linalg.hpp" declline="2992" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a3e6acd25ef7cadc9b06d1c8190f13cd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> &gt;</type>
@@ -6830,7 +6830,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 </parameternamelist>
 <parameterdescription>
 <para><parblock><para>the desired Lanczos method to use, the supported options are:</para>
-<para><bold>&apos;ER&apos;</bold> : explicitly restarted Lanczos <bold>&apos;Gnd&apos;</bold> : naive Lanczos</para>
+<para><bold>&apos;ER&apos;</bold> : explicitly restarted Lanczos <bold>&apos;Gnd&apos;</bold> : naive Lanczos (see <ref refid="namespacecytnx_1_1linalg_1ae1d138b06f259478aa7f4276ebba9430" kindref="member">Lanczos_Gnd()</ref> / <ref refid="namespacecytnx_1_1linalg_1ac1834487d31858f1ae3c248abb4b412f" kindref="member">Lanczos_Gnd_Ut()</ref> for when it stops and what it returns)</para>
 <para></para>
 </parblock></para>
 </parameterdescription>
@@ -6904,7 +6904,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3031" column="17" declfile="include/linalg.hpp" declline="3031" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="3035" column="17" declfile="include/linalg.hpp" declline="3035" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1abf13b4960e1c68f717840de7e555f1f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -7041,7 +7041,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3061" column="17" declfile="include/linalg.hpp" declline="3061" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="3065" column="17" declfile="include/linalg.hpp" declline="3065" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1ae1d138b06f259478aa7f4276ebba9430" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -7135,11 +7135,15 @@ This function will return a diagonal tensor with diagonal elements provided as <
 </simplesect>
 <simplesect kind="note"><para>To use, define a linear operator with <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> class either by assign a custom function or create a class that inherit <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> (see <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> for further details) </para>
 </simplesect>
+<simplesect kind="note"><para>The iteration stops, and the result counts as converged, as soon as one of the following holds: the lowest eigenvalue of the Krylov matrix changes by less than <computeroutput>CvgCrit</computeroutput> between two steps; the residual of the Lanczos recurrence drops to roundoff level, which means the Krylov space is an invariant subspace of the operator (in particular when <computeroutput>Tin</computeroutput> is an eigenvector); or the Krylov space has as many vectors as <computeroutput>Tin</computeroutput> has elements. The returned eigenpair is the lowest one inside the Krylov space generated by <computeroutput>Tin:</computeroutput> if <computeroutput>Tin</computeroutput> has no component along the ground state (for example if it is an exact excited eigenvector), the ground state is not found. </para>
+</simplesect>
+<simplesect kind="note"><para>For Float and ComplexFloat operators a <computeroutput>CvgCrit</computeroutput> below 1e-7 is raised to 1e-7, with a warning. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3087" column="17" declfile="include/linalg.hpp" declline="3087" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="3103" column="17" declfile="include/linalg.hpp" declline="3103" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1ac1834487d31858f1ae3c248abb4b412f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> &gt;</type>
@@ -7232,11 +7236,17 @@ This function will return a diagonal tensor with diagonal elements provided as <
 </simplesect>
 <simplesect kind="note"><para>To use, define a linear operator with <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> class either by assign a custom function or create a class that inherit <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> (see <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> for further details) </para>
 </simplesect>
+<simplesect kind="note"><para>The iteration stops, and the result counts as converged, as soon as one of the following holds: the lowest eigenvalue of the Krylov matrix changes by less than <computeroutput>CvgCrit</computeroutput> between two steps; the residual of the Lanczos recurrence drops to roundoff level, which means the Krylov space is an invariant subspace of the operator (in particular when <computeroutput>Tin</computeroutput> is an eigenvector); or the Krylov space has as many vectors as the vector space has dimensions. That dimension is fixed once, as <ref refid="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" kindref="member">UniTensor::flattened_dimension()</ref> of the first Krylov vector <formula id="91">$v_1 = H v_0 - \alpha_0 v_0$</formula>, so it covers both <computeroutput>Tin</computeroutput> and the results of the operator: a diagonal <computeroutput>Tin</computeroutput> of size n mapped to dense results lives in a space of dimension n * n, and a diagonal <computeroutput>Tin</computeroutput> mapped to diagonal results in one of dimension n. The returned eigenpair is the lowest one inside the Krylov space generated by <computeroutput>Tin:</computeroutput> if <computeroutput>Tin</computeroutput> has no component along the ground state (for example if it is an exact excited eigenvector), the ground state is not found. </para>
+</simplesect>
+<simplesect kind="note"><para>Every result of <computeroutput>Hop-&gt;matvec()</computeroutput> must have the labels and bonds (types, dimensions and quantum numbers) of <computeroutput>Tin</computeroutput> and the <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> type of the Krylov vectors, and every result must use the same storage form (diagonal or dense) as the first one. A result that differs raises a <ref refid="classcytnx_1_1error" kindref="compound">cytnx::error</ref>. </para>
+</simplesect>
+<simplesect kind="note"><para>For Float and ComplexFloat operators a <computeroutput>CvgCrit</computeroutput> below 1e-7 is raised to 1e-7, with a warning. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3112" column="17" declfile="include/linalg.hpp" declline="3112" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="3149" column="17" declfile="include/linalg.hpp" declline="3149" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a74e4c9a9cfe97d7ca523012078a3f5e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref></type>
@@ -7272,17 +7282,17 @@ This function will return a diagonal tensor with diagonal elements provided as <
           <defval>false</defval>
         </param>
         <briefdescription>
-<para>Perform the Lanczos algorithm for hermitian operator <formula id="91">$H$</formula> to approximate <formula id="92">$e^{H\tau}v$</formula>. </para>
+<para>Perform the Lanczos algorithm for hermitian operator <formula id="92">$H$</formula> to approximate <formula id="93">$e^{H\tau}v$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function perform the Lanczos-like algorithm for hermitian linear operator <formula id="91">$H$</formula> to approximate   <formula id="93">\[            e^{H\tau}v
-\]</formula> and return the state <formula id="94">$w$</formula> such that   <formula id="95">\[            |\exp(H\tau)v - w| &lt; \delta.
-\]</formula> Here <formula id="96">$v$</formula> is a given vector or a state. <parameterlist kind="param"><parameteritem>
+<para>This function perform the Lanczos-like algorithm for hermitian linear operator <formula id="92">$H$</formula> to approximate   <formula id="94">\[            e^{H\tau}v
+\]</formula> and return the state <formula id="95">$w$</formula> such that   <formula id="96">\[            |\exp(H\tau)v - w| &lt; \delta.
+\]</formula> Here <formula id="97">$v$</formula> is a given vector or a state. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">Hop</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>the Linear Operator defined by <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> class or it&apos;s inheritance (see <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref>). The operation method <formula id="97">$Hv$</formula> need to be defined in it. </para>
+<para>the Linear Operator defined by <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> class or it&apos;s inheritance (see <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref>). The operation method <formula id="98">$Hv$</formula> need to be defined in it. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -7290,7 +7300,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 <parametername direction="in">v</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The input vector (or state). The norm <formula id="98">$|v|$</formula> should be equal to 1. </para>
+<para>The input vector (or state). The norm <formula id="99">$|v|$</formula> should be equal to 1. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -7306,7 +7316,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 <parametername direction="in">CvgCrit</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="99">$\delta$</formula>, the convergence criterion. </para>
+<para><formula id="100">$\delta$</formula>, the convergence criterion. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -7326,17 +7336,17 @@ This function will return a diagonal tensor with diagonal elements provided as <
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> <formula id="94">$w$</formula> </para>
+<simplesect kind="return"><para><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> <formula id="95">$w$</formula> </para>
 </simplesect>
 <simplesect kind="note"><para>To use, define a linear operator with <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> class either by assign a custom function or create a class that inherit <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> (see <ref refid="classcytnx_1_1LinOp" kindref="compound">LinOp</ref> for further details) </para>
 </simplesect>
-<simplesect kind="warning"><para>User need to guarantee that the input operator <formula id="91">$H$</formula> is Hermitian , and the exponetiate <formula id="100">$e^{-H\tau}$</formula> will converged. Ohterwise, the function will return the wrong results without any warning. </para>
+<simplesect kind="warning"><para>User need to guarantee that the input operator <formula id="92">$H$</formula> is Hermitian , and the exponetiate <formula id="101">$e^{-H\tau}$</formula> will converged. Ohterwise, the function will return the wrong results without any warning. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3149" column="15" declfile="include/linalg.hpp" declline="3149" declcolumn="15"/>
+        <location file="include/linalg.hpp" line="3186" column="15" declfile="include/linalg.hpp" declline="3186" declcolumn="15"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a59fdd5725d0fe8c422dfe602629d34d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -7361,7 +7371,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
 <para>Return the least-squares solution to a linear matrix equation. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computes the vector x that approximatively solves the equation A @ x = b. The equation may be under-, well-, or over-determined independent columns. If a is square and of full rank, then x (but for round-off error) is the &quot;exact&quot; solution of the equation. Else, x minimizes the Euclidean 2-norm <formula id="101">$ || b - a x ||_2 $</formula>.</para>
+<para>Computes the vector x that approximatively solves the equation A @ x = b. The equation may be under-, well-, or over-determined independent columns. If a is square and of full rank, then x (but for round-off error) is the &quot;exact&quot; solution of the equation. Else, x minimizes the Euclidean 2-norm <formula id="102">$ || b - a x ||_2 $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">A</parametername>
@@ -7402,7 +7412,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3180" column="17" declfile="include/linalg.hpp" declline="3180" declcolumn="17"/>
+        <location file="include/linalg.hpp" line="3217" column="17" declfile="include/linalg.hpp" declline="3217" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1aad5bd110b48c053428e72ecceb2aa04d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -7460,7 +7470,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3196" column="12" declfile="include/linalg.hpp" declline="3196" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="3233" column="12" declfile="include/linalg.hpp" declline="3233" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a2a4fdc352527d77235ff53d3694bf92c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -7489,11 +7499,11 @@ This function will return a diagonal tensor with diagonal elements provided as <
           <declname>c</declname>
         </param>
         <briefdescription>
-<para>Blas Gemm, performing <formula id="102">$ \textbf{c} = a\textbf{x}\textbf{y} + b\textbf{c} $</formula>, inplacely. </para>
+<para>Blas Gemm, performing <formula id="103">$ \textbf{c} = a\textbf{x}\textbf{y} + b\textbf{c} $</formula>, inplacely. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function performs   <formula id="103">\[\textbf{c} = a\textbf{x}\textbf{y} + b\textbf{c},
-\]</formula> where <formula id="104">$ \textbf{x},\textbf{y},\textbf{c} $</formula> are rank-2 <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> and a, b are Scalars. The dtype of return <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> will be the strongest among <computeroutput>x</computeroutput>, <computeroutput>y</computeroutput> and <computeroutput>a</computeroutput> <computeroutput>b</computeroutput> <computeroutput>c</computeroutput>. <parameterlist kind="param"><parameteritem>
+<para>This function performs   <formula id="104">\[\textbf{c} = a\textbf{x}\textbf{y} + b\textbf{c},
+\]</formula> where <formula id="105">$ \textbf{x},\textbf{y},\textbf{c} $</formula> are rank-2 <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> and a, b are Scalars. The dtype of return <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> will be the strongest among <computeroutput>x</computeroutput>, <computeroutput>y</computeroutput> and <computeroutput>a</computeroutput> <computeroutput>b</computeroutput> <computeroutput>c</computeroutput>. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">a</parametername>
 </parameternamelist>
@@ -7538,7 +7548,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3215" column="10" declfile="include/linalg.hpp" declline="3215" declcolumn="10"/>
+        <location file="include/linalg.hpp" line="3252" column="10" declfile="include/linalg.hpp" declline="3252" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1ab781bbb25cc0f04ad700596d14da4596" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -7559,11 +7569,11 @@ This function will return a diagonal tensor with diagonal elements provided as <
           <declname>y</declname>
         </param>
         <briefdescription>
-<para>Blas Gemm, performing <formula id="105">$ a\textbf{x}\textbf{y} -&gt; $</formula> return. </para>
+<para>Blas Gemm, performing <formula id="106">$ a\textbf{x}\textbf{y} -&gt; $</formula> return. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function performs   <formula id="106">\[return = a\textbf{x}\textbf{y},
-\]</formula> where <formula id="107">$ \textbf{x},\textbf{y} $</formula> are rank-2 <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> and a is Scalar. The dtype of return <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> will be the strongest among <computeroutput>x</computeroutput>, <computeroutput>y</computeroutput> and <computeroutput>a</computeroutput>. <parameterlist kind="param"><parameteritem>
+<para>This function performs   <formula id="107">\[return = a\textbf{x}\textbf{y},
+\]</formula> where <formula id="108">$ \textbf{x},\textbf{y} $</formula> are rank-2 <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> and a is Scalar. The dtype of return <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> will be the strongest among <computeroutput>x</computeroutput>, <computeroutput>y</computeroutput> and <computeroutput>a</computeroutput>. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">a</parametername>
 </parameternamelist>
@@ -7594,7 +7604,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3232" column="12" declfile="include/linalg.hpp" declline="3232" declcolumn="12"/>
+        <location file="include/linalg.hpp" line="3269" column="12" declfile="include/linalg.hpp" declline="3269" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1_1linalg_1a6a5391acd57dd66914790575407dceaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -7627,7 +7637,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
           <declname>group_size</declname>
         </param>
         <briefdescription>
-<para>Blas Gemm_Batch, performing many(batch)  <formula id="108">$ \textbf{c} = \alpha\textbf{a}\textbf{b} +
+<para>Blas Gemm_Batch, performing many(batch)  <formula id="109">$ \textbf{c} = \alpha\textbf{a}\textbf{b} +
 \beta\textbf{c} $</formula>, inplacely. You do not need to consider the row-major or column-major, just provide the correct shape. </para>
         </briefdescription>
         <detaileddescription>
@@ -7686,7 +7696,7 @@ This function will return a diagonal tensor with diagonal elements provided as <
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/linalg.hpp" line="3259" column="10" declfile="include/linalg.hpp" declline="3259" declcolumn="10"/>
+        <location file="include/linalg.hpp" line="3296" column="10" declfile="include/linalg.hpp" declline="3296" declcolumn="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
