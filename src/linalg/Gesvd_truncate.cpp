@@ -57,7 +57,7 @@ namespace cytnx {
         Tensor in = Tin.contiguous();
         // Integer and Bool input is converted to Double, as Gesvd does on the CPU path and on the
         // GPU path without cuQuantum; cuQuantumGeSvd_ii has no kernel for those dtypes.
-        if (Tin.dtype() > Type.Float) in = in.astype(Type.Double);
+        if (!Type.is_float(Tin.dtype())) in = in.astype(Type.Double);
 
         // cytnx_uint64 n_singlu = std::min(keepdim, std::min(Tin.shape()[0], Tin.shape()[1]));
         cytnx_uint64 n_singlu = std::max(cytnx_uint64(1), std::min(Tin.shape()[0], Tin.shape()[1]));

@@ -504,7 +504,7 @@ namespace cytnx {
         // Integer and Bool input is converted to Double, as Gesvd does on the CPU path and on the
         // GPU path without cuQuantum; cuQuantumGeSvd_ii has no kernel for those dtypes. The
         // conversion follows the projection, as it does on those paths.
-        if (in.dtype() > Type.Float) in = in.astype(Type.Double);
+        if (!Type.is_float(in.dtype())) in = in.astype(Type.Double);
         // prepare U, S, vT
         Tensor U, S, vT, terr;
         S.Init({n_singlu}, Type.to_real(in.dtype()),
