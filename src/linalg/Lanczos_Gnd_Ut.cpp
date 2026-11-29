@@ -29,20 +29,6 @@ namespace cytnx {
       return Contract(A.Dagger(), B).item();
     }
 
-    // Number of elements the UniTensor represents, i.e. the dimension of the vector space it lives
-    // in. A tensor in diagonal storage keeps n numbers per block for an n x n block, and an
-    // operator may map it to a tensor with off-diagonal elements, so each such block counts n * n.
-    static cytnx_uint64 represented_elements(const UniTensor &v) {
-      const auto block_elements = [&v](const Tensor &block) {
-        const cytnx_uint64 stored = block.storage().size();
-        return v.is_diag() ? stored * stored : stored;
-      };
-      if (!v.is_blockform()) return block_elements(v.get_block_());
-      cytnx_uint64 count = 0;
-      for (const Tensor &block : v.get_blocks_()) count += block_elements(block);
-      return count;
-    }
-
     // Lowest eigenvalue of T_k as the one-element Tensor Lanczos_Gnd_Ut returns.
     static Tensor make_energy_tensor(double energy, unsigned int dtype, int device) {
       Tensor energies = zeros({1}, Type.Double);
@@ -88,27 +74,22 @@ namespace cytnx {
       //-------------------------------------------------
       new_psi = Hop->matvec(psi_1);
       new_psi.apply_();  // resolve pending fermionic signflip; no-op for bosonic/dense
-
-      /*
-         checking if the output match input:
-      */
-      cytnx_error_msg(new_psi.labels().size() != psi_1.labels().size(),
-                      "[ERROR] LinOp.matvec(UniTensor) -> UniTensor the output should have same "
-                      "labels and shape as input!%s",
-                      "\n");
-      cytnx_error_msg(new_psi.labels() != psi_1.labels(),
-                      "[ERROR] LinOp.matvec(UniTensor) -> UniTensor the output should have same "
-                      "labels and shape as input!%s",
-                      "\n");
-
-      // At most dim linearly independent Krylov vectors exist. The dimension is taken from the
-      // vectors themselves rather than from the user-supplied LinOp::nx(), and is raised whenever
-      // a later matvec result represents more elements.
-      cytnx_uint64 dim = std::max(represented_elements(psi_1), represented_elements(new_psi));
+      // The result must live in the same space as the input. A diagonal input may be mapped to a
+      // dense result (is_diag() is not compared here); the storage form of this first result is
+      // the one every later result must have.
+      lanczos_check_matvec_structure(psi_1, new_psi, false, false, 0);
+      const bool matvec_is_diag = new_psi.is_diag();
 
       double alpha = double(_Dot(new_psi, psi_1).real());
       alpha_vec.push_back(alpha);
       new_psi -= alpha * psi_1;
+
+      // v_1 = H v_0 - alpha_0 v_0 lives in the space spanned by both the start vector and the
+      // operator's results (a diagonal start vector with dense results gives a dense v_1). At
+      // most dim linearly independent Krylov vectors exist in that space. dim is fixed here.
+      const cytnx_uint64 dim = new_psi.flattened_dimension();
+      // Structure every later matvec result must match.
+      const UniTensor krylov_ref = new_psi;
 
       double beta = double(new_psi.norm());
       // Size of the Lanczos coefficients seen so far, the scale a residual norm is compared to.
@@ -138,7 +119,7 @@ namespace cytnx {
       for (unsigned int i = 1; i < Maxiter; i++) {
         new_psi = Hop->matvec(psi_1);
         new_psi.apply_();  // resolve pending fermionic signflip; no-op for bosonic/dense
-        dim = std::max(dim, represented_elements(new_psi));
+        lanczos_check_matvec_structure(krylov_ref, new_psi, true, matvec_is_diag, i);
         alpha = double(_Dot(new_psi, psi_1).real());
         alpha_vec.push_back(alpha);
         new_psi -= (alpha * psi_1 + beta * psi_0);

@@ -451,8 +451,8 @@ namespace cytnx {
 
       // The 3-site chain (diagonal 2, couplings -1) on the matrix units (E00, E11, E01) of a 2x2
       // UniTensor, with E10 decoupled. A diagonal result is returned in diagonal storage, so the
-      // start vector E00 and the first matvec result are both stored as two numbers although the
-      // Krylov space is three-dimensional.
+      // start vector E00 and the first matvec result are in diagonal storage, and the second
+      // result, which has an E01 component, is dense.
       class MatrixUnitChainOp : public LinOp {
        public:
         MatrixUnitChainOp() : LinOp("mv", 4, Type.Double) {}
@@ -491,26 +491,113 @@ namespace cytnx {
         int matvec_count = 0;
       };
 
+      // The operator switches from diagonal to dense results in the middle of the iteration, so
+      // the Krylov space fixed by the first Krylov vector (diagonal, dimension 2) is left. This is
+      // rejected rather than silently continued in a different space.
       TEST(LanczosGndDiagonalStorage, OffDiagonalElementsAppearInLaterStep) {
         MatrixUnitChainOp op;
         Tensor start = zeros({2}, Type.Double);
         start.at<cytnx_double>({0}) = 1.0;
-        std::vector<UniTensor> out = linalg::Lanczos(&op, UniTensor(start, true), "Gnd", 1.0e-14,
+        EXPECT_THROW(linalg::Lanczos(&op, UniTensor(start, true), "Gnd", 1.0e-14, 20, 1, true,
+                                     false, 0, false),
+                     cytnx::error);
+      }
+
+      // The 4-site open chain (diagonal 2, couplings -1) on (E00, E01, E10, E11) of a 2x2
+      // UniTensor. Every result is returned in dense storage, also for a diagonal input.
+      class DenseMatrixChainOp : public LinOp {
+       public:
+        DenseMatrixChainOp() : LinOp("mv", 4, Type.Double) {}
+
+        UniTensor matvec(const UniTensor& v) override {
+          ++matvec_count;
+          UniTensor dense = v.clone();
+          if (dense.is_diag()) dense.to_dense_();
+          const Tensor in = dense.get_block_().contiguous();
+          const double x[4] = {in.at<cytnx_double>({0, 0}), in.at<cytnx_double>({0, 1}),
+                               in.at<cytnx_double>({1, 0}), in.at<cytnx_double>({1, 1})};
+          double y[4];
+          for (int j = 0; j < 4; j++) {
+            y[j] = 2.0 * x[j];
+            if (j > 0) y[j] -= x[j - 1];
+            if (j < 3) y[j] -= x[j + 1];
+          }
+          Tensor full = zeros({2, 2}, Type.Double);
+          full.at<cytnx_double>({0, 0}) = y[0];
+          full.at<cytnx_double>({0, 1}) = y[1];
+          full.at<cytnx_double>({1, 0}) = y[2];
+          full.at<cytnx_double>({1, 1}) = y[3];
+          UniTensor out(full, false, 1);
+          out.relabel_(v.labels());
+          return out;
+        }
+
+        int matvec_count = 0;
+      };
+
+      // A diagonal start vector with an operator that always returns dense tensors: the Krylov
+      // space is the n^2 = 4 dimensional space of dense 2x2 matrices, whose lowest eigenpair is
+      // E = 2 - 2 cos(pi / 5) with components sin(j pi / 5), j = 1..4.
+      TEST(LanczosGndDiagonalStorage, DiagonalStartDenseOperatorUsesFullSpace) {
+        DenseMatrixChainOp op;
+        Tensor start = zeros({2}, Type.Double);
+        start.at<cytnx_double>({0}) = 1.0;
+        std::vector<UniTensor> out = linalg::Lanczos(&op, UniTensor(start, true), "Gnd", 1.0e-300,
                                                      20, 1, true, false, 0, false);
         ASSERT_EQ(out.size(), 2u);
-        const double energy = double(out[0].get_block_().item().real());
-        EXPECT_NEAR(energy, 2.0 - std::sqrt(2.0), 1.0e-12);
-
-        UniTensor vec = out[1].clone();
-        if (vec.is_diag()) vec.to_dense_();
-        const Tensor block = vec.get_block_().contiguous();
-        // Ground state of the chain: (1/2, 1/sqrt(2), 1/2) on (E00, E11, E01), up to a sign.
-        const double sign = block.at<cytnx_double>({0, 0}) < 0 ? -1.0 : 1.0;
-        EXPECT_NEAR(sign * block.at<cytnx_double>({0, 0}), 0.5, 1.0e-10);
-        EXPECT_NEAR(sign * block.at<cytnx_double>({1, 1}), std::sqrt(0.5), 1.0e-10);
-        EXPECT_NEAR(sign * block.at<cytnx_double>({0, 1}), 0.5, 1.0e-10);
-        EXPECT_NEAR(block.at<cytnx_double>({1, 0}), 0.0, 1.0e-10);
+        const double pi = std::acos(-1.0);
+        EXPECT_NEAR(double(out[0].get_block_().item().real()), 2.0 - 2.0 * std::cos(pi / 5.0),
+                    1.0e-12);
+        EXPECT_FALSE(out[1].is_diag());
+        const Tensor block = out[1].get_block_().contiguous();
+        const Vector vec = {block.at<cytnx_double>({0, 0}), block.at<cytnx_double>({0, 1}),
+                            block.at<cytnx_double>({1, 0}), block.at<cytnx_double>({1, 1})};
+        const Vector expected = {std::sin(pi / 5.0), std::sin(2.0 * pi / 5.0),
+                                 std::sin(3.0 * pi / 5.0), std::sin(4.0 * pi / 5.0)};
+        EXPECT_NEAR(NormOf(vec), 1.0, 1.0e-10);
+        EXPECT_NEAR(Overlap(expected, vec), 1.0, 1.0e-10);
         EXPECT_LE(op.matvec_count, 4);
+      }
+
+      // diag(1, 2, 3) acting on the diagonal of a 3x3 UniTensor in diagonal storage, returning
+      // diagonal storage.
+      class DiagonalScaleOp : public LinOp {
+       public:
+        DiagonalScaleOp() : LinOp("mv", 3, Type.Double) {}
+
+        UniTensor matvec(const UniTensor& v) override {
+          ++matvec_count;
+          const Tensor in = v.get_block_().contiguous();
+          Tensor diag = zeros({3}, Type.Double);
+          for (cytnx_uint64 j = 0; j < 3; j++) {
+            diag.at<cytnx_double>({j}) = static_cast<double>(j + 1) * in.at<cytnx_double>({j});
+          }
+          UniTensor out(diag, true);
+          out.relabel_(v.labels());
+          return out;
+        }
+
+        int matvec_count = 0;
+      };
+
+      // A diagonal start vector with an operator that always returns diagonal tensors: the Krylov
+      // space is the n = 3 dimensional space of diagonal matrices, so at most three applications
+      // of the operator are needed however small the requested tolerance is.
+      TEST(LanczosGndDiagonalStorage, DiagonalStartDiagonalOperatorCapsAtN) {
+        DiagonalScaleOp op;
+        Tensor start = zeros({3}, Type.Double);
+        for (cytnx_uint64 j = 0; j < 3; j++) start.at<cytnx_double>({j}) = 1.0;
+        std::vector<UniTensor> out = linalg::Lanczos(&op, UniTensor(start, true), "Gnd", 1.0e-300,
+                                                     20, 1, true, false, 0, false);
+        ASSERT_EQ(out.size(), 2u);
+        EXPECT_NEAR(double(out[0].get_block_().item().real()), 1.0, 1.0e-12);
+        EXPECT_TRUE(out[1].is_diag());
+        const Tensor block = out[1].get_block_().contiguous();
+        const Vector vec = {block.at<cytnx_double>({0}), block.at<cytnx_double>({1}),
+                            block.at<cytnx_double>({2})};
+        EXPECT_NEAR(NormOf(vec), 1.0, 1.0e-10);
+        EXPECT_NEAR(Overlap({1.0, 0.0, 0.0}, vec), 1.0, 1.0e-10);
+        EXPECT_LE(op.matvec_count, 3);
       }
 
     }  // namespace

@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "Type.hpp"
+#include "UniTensor.hpp"
 #include "backend/lapack_wrapper.hpp"
 #include "cytnx_error.hpp"
 
@@ -69,6 +70,46 @@ namespace cytnx {
       out.energy = diag[0];
       if (want_vec) out.vec.assign(z.begin(), z.begin() + k);
       return out;
+    }
+
+    // Checks that a LinOp::matvec result has the structure of the reference Krylov vector:
+    // the same UniTensor type, labels and bonds (number, types/directions, dimensions, quantum
+    // numbers and degeneracies). When check_diag is true, the diagonal-storage flag must also
+    // match expect_diag. step is the Lanczos step, used in the error message only.
+    inline void lanczos_check_matvec_structure(const UniTensor &ref, const UniTensor &out,
+                                               bool check_diag, bool expect_diag,
+                                               std::int64_t step) {
+      cytnx_error_msg(out.uten_type() != ref.uten_type(),
+                      "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
+                      "of type %s, but the Krylov vectors are of type %s.\n",
+                      static_cast<long long>(step), out.uten_type_str().c_str(),
+                      ref.uten_type_str().c_str());
+      if (check_diag) {
+        cytnx_error_msg(out.is_diag() != expect_diag,
+                        "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a "
+                        "UniTensor with is_diag() = %d, but earlier results have is_diag() = %d; "
+                        "the operator must return the same storage form at every step.\n",
+                        static_cast<long long>(step), static_cast<int>(out.is_diag()),
+                        static_cast<int>(expect_diag));
+      }
+      cytnx_error_msg(out.labels() != ref.labels(),
+                      "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
+                      "whose labels differ from those of the input vector.\n",
+                      static_cast<long long>(step));
+      const std::vector<Bond> &out_bonds = out.bonds();
+      const std::vector<Bond> &ref_bonds = ref.bonds();
+      cytnx_error_msg(out_bonds.size() != ref_bonds.size(),
+                      "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
+                      "with %lld bonds, but the input vector has %lld.\n",
+                      static_cast<long long>(step), static_cast<long long>(out_bonds.size()),
+                      static_cast<long long>(ref_bonds.size()));
+      for (std::size_t b = 0; b < ref_bonds.size(); b++) {
+        cytnx_error_msg(out_bonds[b] != ref_bonds[b],
+                        "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a "
+                        "UniTensor whose bond %lld (type, dimension or quantum numbers) differs "
+                        "from that of the input vector.\n",
+                        static_cast<long long>(step), static_cast<long long>(b));
+      }
     }
 
   }  // namespace linalg
