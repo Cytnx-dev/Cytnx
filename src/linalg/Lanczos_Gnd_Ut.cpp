@@ -79,7 +79,7 @@ namespace cytnx {
       // The result must live in the same space as the input. A diagonal input may be mapped to a
       // dense result (is_diag() is not compared here); the storage form of this first result is
       // the one every later result must have.
-      lanczos_check_matvec_structure(psi_1, new_psi, false, false, 0);
+      lanczos_check_matvec_structure(LanczosKrylovStructure::of(psi_1), new_psi, false, false, 0);
       const bool matvec_is_diag = new_psi.is_diag();
 
       double alpha = double(_Dot(new_psi, psi_1).real());
@@ -91,7 +91,7 @@ namespace cytnx {
       // most dim linearly independent Krylov vectors exist in that space. dim is fixed here.
       const cytnx_uint64 dim = new_psi.flattened_dimension();
       // Structure every later matvec result must match.
-      const UniTensor krylov_ref = new_psi;
+      const LanczosKrylovStructure krylov_ref = LanczosKrylovStructure::of(new_psi);
 
       double beta = double(new_psi.norm());
       // Size of the Lanczos coefficients seen so far, the scale a residual norm is compared to.

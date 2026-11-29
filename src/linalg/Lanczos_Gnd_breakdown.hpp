@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <iterator>
 #include <limits>
+#include <string>
 #include <vector>
 
 #include "Generator.hpp"
@@ -88,18 +89,38 @@ namespace cytnx {
       return energy_scalar.to(device);
     }
 
+    // Structure of a Krylov vector that every LinOp::matvec result must share. It holds only
+    // metadata (the bonds are cloned), so keeping it for the whole iteration does not keep a
+    // tensor's element buffer alive.
+    struct LanczosKrylovStructure {
+      int uten_type = 0;
+      std::string uten_type_str;
+      std::vector<std::string> labels;
+      std::vector<Bond> bonds;
+
+      static LanczosKrylovStructure of(const UniTensor &v) {
+        LanczosKrylovStructure out;
+        out.uten_type = v.uten_type();
+        out.uten_type_str = v.uten_type_str();
+        out.labels = v.labels();
+        out.bonds.reserve(v.bonds().size());
+        for (const Bond &bond : v.bonds()) out.bonds.push_back(bond.clone());
+        return out;
+      }
+    };
+
     // Checks that a LinOp::matvec result has the structure of the reference Krylov vector:
     // the same UniTensor type, labels and bonds (number, types/directions, dimensions, quantum
     // numbers and degeneracies). When check_diag is true, the diagonal-storage flag must also
     // match expect_diag. step is the Lanczos step, used in the error message only.
-    inline void lanczos_check_matvec_structure(const UniTensor &ref, const UniTensor &out,
-                                               bool check_diag, bool expect_diag,
-                                               std::int64_t step) {
-      cytnx_error_msg(out.uten_type() != ref.uten_type(),
+    inline void lanczos_check_matvec_structure(const LanczosKrylovStructure &ref,
+                                               const UniTensor &out, bool check_diag,
+                                               bool expect_diag, std::int64_t step) {
+      cytnx_error_msg(out.uten_type() != ref.uten_type,
                       "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
                       "of type %s, but the Krylov vectors are of type %s.\n",
                       static_cast<long long>(step), out.uten_type_str().c_str(),
-                      ref.uten_type_str().c_str());
+                      ref.uten_type_str.c_str());
       if (check_diag) {
         cytnx_error_msg(out.is_diag() != expect_diag,
                         "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a "
@@ -108,12 +129,12 @@ namespace cytnx {
                         static_cast<long long>(step), static_cast<int>(out.is_diag()),
                         static_cast<int>(expect_diag));
       }
-      cytnx_error_msg(out.labels() != ref.labels(),
+      cytnx_error_msg(out.labels() != ref.labels,
                       "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
                       "whose labels differ from those of the input vector.\n",
                       static_cast<long long>(step));
       const std::vector<Bond> &out_bonds = out.bonds();
-      const std::vector<Bond> &ref_bonds = ref.bonds();
+      const std::vector<Bond> &ref_bonds = ref.bonds;
       cytnx_error_msg(out_bonds.size() != ref_bonds.size(),
                       "[ERROR][Lanczos] LinOp.matvec(UniTensor) at step %lld returned a UniTensor "
                       "with %lld bonds, but the input vector has %lld.\n",
