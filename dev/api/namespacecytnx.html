@@ -36,7 +36,7 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="Icon_small.png"/></td>
   <td id="projectalign">
-   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev745+g786903af7</span>
+   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev748+gc119a86fe</span>
    </div>
   </td>
  </tr>
@@ -263,6 +263,8 @@ Functions</h2></td></tr>
 <tr class="memitem:ade8c4e81459b4136aac831ae6b15f322" id="r_ade8c4e81459b4136aac831ae6b15f322"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcytnx_1_1Tensor.html">Tensor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade8c4e81459b4136aac831ae6b15f322">operator-</a> (const <a class="el" href="classcytnx_1_1Tensor.html">Tensor</a> &amp;lhs, const Scalar::Sproxy &amp;rhs)</td></tr>
 <tr class="memitem:a6e943792e9aa2cadc156eb88459132ec" id="r_a6e943792e9aa2cadc156eb88459132ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcytnx_1_1Tensor.html">Tensor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e943792e9aa2cadc156eb88459132ec">operator*</a> (const <a class="el" href="classcytnx_1_1Tensor.html">Tensor</a> &amp;lhs, const Scalar::Sproxy &amp;rhs)</td></tr>
 <tr class="memitem:a39c7b16c06135b1de3ac699d74511ac9" id="r_a39c7b16c06135b1de3ac699d74511ac9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcytnx_1_1Tensor.html">Tensor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39c7b16c06135b1de3ac699d74511ac9">operator/</a> (const <a class="el" href="classcytnx_1_1Tensor.html">Tensor</a> &amp;lhs, const Scalar::Sproxy &amp;rhs)</td></tr>
+<tr class="memitem:af7c7e1e90254bd462ca7c0d60f283fa8" id="r_af7c7e1e90254bd462ca7c0d60f283fa8"><td class="memItemLeft" align="right" valign="top">cytnx_uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7c7e1e90254bd462ca7c0d60f283fa8">flattened_dimension</a> (const std::vector&lt; <a class="el" href="classcytnx_1_1Bond.html">Bond</a> &gt; &amp;bonds, bool is_diag=false)</td></tr>
+<tr class="memdesc:af7c7e1e90254bd462ca7c0d60f283fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the dimension of the vector space of UniTensors with the given bonds.  <br /></td></tr>
 <tr class="memitem:a6bf4d5dbc0c159db72ff3019ca8125f5" id="r_a6bf4d5dbc0c159db72ff3019ca8125f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcytnx_1_1UniTensor.html">UniTensor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bf4d5dbc0c159db72ff3019ca8125f5">Contract</a> (const <a class="el" href="classcytnx_1_1UniTensor.html">UniTensor</a> &amp;inL, const <a class="el" href="classcytnx_1_1UniTensor.html">UniTensor</a> &amp;inR, const bool &amp;cacheL=false, const bool &amp;cacheR=false)</td></tr>
 <tr class="memdesc:a6bf4d5dbc0c159db72ff3019ca8125f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contract two <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> by tracing the ranks with common labels.  <br /></td></tr>
 <tr class="memitem:ae707018c91a03ba0c43b9b0b20830a62" id="r_ae707018c91a03ba0c43b9b0b20830a62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcytnx_1_1UniTensor.html">UniTensor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae707018c91a03ba0c43b9b0b20830a62">Contract</a> (const std::vector&lt; <a class="el" href="classcytnx_1_1UniTensor.html">UniTensor</a> &gt; &amp;TNs, const std::string &amp;order, const bool &amp;optimal)</td></tr>
@@ -683,6 +685,38 @@ template&lt;class... T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>[<a class="el" href="classcytnx_1_1Tensor.html" title="an tensor (multi-dimensional array)">Tensor</a>]</dd></dl>
 <p>Note: This function is a alias of <a class="el" href="#acf9cf080bb224422e598b614f8520085" title="Create a square rank-2 Tensor with the diagonal initialized to one and all other elements set to zero...">cytnx::identity()</a>. </p>
+
+</div>
+</div>
+<a id="af7c7e1e90254bd462ca7c0d60f283fa8" name="af7c7e1e90254bd462ca7c0d60f283fa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7c7e1e90254bd462ca7c0d60f283fa8">&#9670;&#160;</a></span>flattened_dimension()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">cytnx_uint64 cytnx::flattened_dimension </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classcytnx_1_1Bond.html">Bond</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>bonds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>is_diag</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the dimension of the vector space of UniTensors with the given bonds. </p>
+<p>Gives the same value as <a class="el" href="classcytnx_1_1UniTensor.html#adbe700a9fe2e3558b0e4357cb291a5a6" title="Return the dimension of the vector space the UniTensor belongs to.">UniTensor::flattened_dimension()</a> for a <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> with these bonds, without constructing that <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>. This is useful, for example, to set <a class="el" href="classcytnx_1_1LinOp.html#a7d5704336a5a9f786a582ba0a668b521">LinOp::nx()</a> for an effective Hamiltonian from the bonds of its environment tensors. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">bonds</td><td>the bonds, in order. Either every bond carries the same symmetries, or none carries a symmetry. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">is_diag</td><td>whether the tensor is diagonal; then only the first bond is used. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>cytnx_uint64; 1 for an empty list of bonds, and 0 if no combination of sectors has zero total quantum number. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classcytnx_1_1UniTensor.html#adbe700a9fe2e3558b0e4357cb291a5a6" title="Return the dimension of the vector space the UniTensor belongs to.">UniTensor::flattened_dimension()</a> </dd></dl>
 
 </div>
 </div>

@@ -2634,6 +2634,52 @@ Note: This function is a alias of <ref refid="namespacecytnx_1acf9cf080bb224422e
         </inbodydescription>
         <location file="include/Tensor.hpp" line="1832" column="10" declfile="include/Tensor.hpp" declline="1832" declcolumn="10"/>
       </memberdef>
+      <memberdef kind="function" id="namespacecytnx_1af7c7e1e90254bd462ca7c0d60f283fa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>cytnx_uint64</type>
+        <definition>cytnx_uint64 cytnx::flattened_dimension</definition>
+        <argsstring>(const std::vector&lt; Bond &gt; &amp;bonds, bool is_diag=false)</argsstring>
+        <name>flattened_dimension</name>
+        <qualifiedname>cytnx::flattened_dimension</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &gt; &amp;</type>
+          <declname>bonds</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_diag</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Return the dimension of the vector space of UniTensors with the given bonds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Gives the same value as <ref refid="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" kindref="member">UniTensor::flattened_dimension()</ref> for a <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> with these bonds, without constructing that <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>. This is useful, for example, to set <ref refid="classcytnx_1_1LinOp_1a7d5704336a5a9f786a582ba0a668b521" kindref="member">LinOp::nx()</ref> for an effective Hamiltonian from the bonds of its environment tensors. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">bonds</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the bonds, in order. Either every bond carries the same symmetries, or none carries a symmetry. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">is_diag</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>whether the tensor is diagonal; then only the first bond is used. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>cytnx_uint64; 1 for an empty list of bonds, and 0 if no combination of sectors has zero total quantum number. </para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" kindref="member">UniTensor::flattened_dimension()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/UniTensor.hpp" line="6247" column="16" declfile="include/UniTensor.hpp" declline="6247" declcolumn="16"/>
+      </memberdef>
       <memberdef kind="function" id="namespacecytnx_1a6bf4d5dbc0c159db72ff3019ca8125f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref></type>
         <definition>UniTensor cytnx::Contract</definition>
@@ -2703,7 +2749,7 @@ Note: This function is a alias of <ref refid="namespacecytnx_1acf9cf080bb224422e
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6222" column="13" declfile="include/UniTensor.hpp" declline="6222" declcolumn="13"/>
+        <location file="include/UniTensor.hpp" line="6261" column="13" declfile="include/UniTensor.hpp" declline="6261" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1ae707018c91a03ba0c43b9b0b20830a62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref></type>
@@ -2758,7 +2804,7 @@ See also <ref refid="classcytnx_1_1UniTensor_1abb9e74ecee1a85af02b7f2a8e835c969"
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6237" column="13" declfile="include/UniTensor.hpp" declline="6237" declcolumn="13"/>
+        <location file="include/UniTensor.hpp" line="6276" column="13" declfile="include/UniTensor.hpp" declline="6276" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1ab3eaecf9ef354a43851bb3e4fd24147a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref></type>
@@ -2789,7 +2835,7 @@ See also <ref refid="classcytnx_1_1UniTensor_1abb9e74ecee1a85af02b7f2a8e835c969"
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6250" column="5" declfile="include/UniTensor.hpp" declline="6250" declcolumn="5"/>
+        <location file="include/UniTensor.hpp" line="6289" column="5" declfile="include/UniTensor.hpp" declline="6289" declcolumn="5"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1aded169a56c47928185057cc8f24b4d66" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2847,7 +2893,7 @@ See also <ref refid="classcytnx_1_1UniTensor_1abb9e74ecee1a85af02b7f2a8e835c969"
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6273" column="13" bodyfile="include/UniTensor.hpp" bodystart="6273" bodyend="6278"/>
+        <location file="include/UniTensor.hpp" line="6312" column="13" bodyfile="include/UniTensor.hpp" bodystart="6312" bodyend="6317"/>
       </memberdef>
       <memberdef kind="function" id="namespacecytnx_1ac17fa8d955067a516de44a7704a731ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2889,7 +2935,7 @@ See also <ref refid="classcytnx_1_1UniTensor_1abb9e74ecee1a85af02b7f2a8e835c969"
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6291" column="5" bodyfile="include/UniTensor.hpp" bodystart="6291" bodyend="6296"/>
+        <location file="include/UniTensor.hpp" line="6330" column="5" bodyfile="include/UniTensor.hpp" bodystart="6330" bodyend="6335"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

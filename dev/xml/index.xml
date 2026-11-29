@@ -248,6 +248,7 @@
     <member refid="classcytnx_1_1UniTensor_1a06d8f228e0440461df89e9604b66a141" kind="function"><name>item</name></member>
     <member refid="classcytnx_1_1UniTensor_1ae46713d86ffeae73218f696eb5de3507" kind="function"><name>item</name></member>
     <member refid="classcytnx_1_1UniTensor_1af1a73d20890029bde10151a387d5f647" kind="function"><name>Nblocks</name></member>
+    <member refid="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" kind="function"><name>flattened_dimension</name></member>
     <member refid="classcytnx_1_1UniTensor_1a95239beb2137a790e5765e32060ff09f" kind="function"><name>rank</name></member>
     <member refid="classcytnx_1_1UniTensor_1a373efd1b4ee3f0588f30f4795f2c5c16" kind="function"><name>rowrank</name></member>
     <member refid="classcytnx_1_1UniTensor_1aa3a370844d981cb86c3d784ecbb573c1" kind="function"><name>dtype</name></member>
@@ -531,6 +532,7 @@
     <member refid="namespacecytnx_1ade8c4e81459b4136aac831ae6b15f322" kind="function"><name>operator-</name></member>
     <member refid="namespacecytnx_1a6e943792e9aa2cadc156eb88459132ec" kind="function"><name>operator*</name></member>
     <member refid="namespacecytnx_1a39c7b16c06135b1de3ac699d74511ac9" kind="function"><name>operator/</name></member>
+    <member refid="namespacecytnx_1af7c7e1e90254bd462ca7c0d60f283fa8" kind="function"><name>flattened_dimension</name></member>
     <member refid="namespacecytnx_1a6bf4d5dbc0c159db72ff3019ca8125f5" kind="function"><name>Contract</name></member>
     <member refid="namespacecytnx_1ae707018c91a03ba0c43b9b0b20830a62" kind="function"><name>Contract</name></member>
     <member refid="namespacecytnx_1ab3eaecf9ef354a43851bb3e4fd24147a" kind="function"><name>Contracts</name></member>

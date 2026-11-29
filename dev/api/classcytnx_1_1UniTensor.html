@@ -36,7 +36,7 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="Icon_small.png"/></td>
   <td id="projectalign">
-   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev745+g786903af7</span>
+   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev748+gc119a86fe</span>
    </div>
   </td>
  </tr>
@@ -138,6 +138,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae46713d86ffeae73218f696eb5de3507" id="r_ae46713d86ffeae73218f696eb5de3507"><td class="memItemLeft" align="right" valign="top">Scalar::Sproxy&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae46713d86ffeae73218f696eb5de3507">item</a> () const</td></tr>
 <tr class="memitem:af1a73d20890029bde10151a387d5f647" id="r_af1a73d20890029bde10151a387d5f647"><td class="memItemLeft" align="right" valign="top">cytnx_uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1a73d20890029bde10151a387d5f647">Nblocks</a> () const</td></tr>
 <tr class="memdesc:af1a73d20890029bde10151a387d5f647"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of blocks in the <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>.  <br /></td></tr>
+<tr class="memitem:adbe700a9fe2e3558b0e4357cb291a5a6" id="r_adbe700a9fe2e3558b0e4357cb291a5a6"><td class="memItemLeft" align="right" valign="top">cytnx_uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbe700a9fe2e3558b0e4357cb291a5a6">flattened_dimension</a> () const</td></tr>
+<tr class="memdesc:adbe700a9fe2e3558b0e4357cb291a5a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the dimension of the vector space the <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> belongs to.  <br /></td></tr>
 <tr class="memitem:a95239beb2137a790e5765e32060ff09f" id="r_a95239beb2137a790e5765e32060ff09f"><td class="memItemLeft" align="right" valign="top">cytnx_uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95239beb2137a790e5765e32060ff09f">rank</a> () const</td></tr>
 <tr class="memdesc:a95239beb2137a790e5765e32060ff09f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the rank of the <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>.  <br /></td></tr>
 <tr class="memitem:a373efd1b4ee3f0588f30f4795f2c5c16" id="r_a373efd1b4ee3f0588f30f4795f2c5c16"><td class="memItemLeft" align="right" valign="top">cytnx_uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a373efd1b4ee3f0588f30f4795f2c5c16">rowrank</a> () const</td></tr>
@@ -618,8 +620,8 @@ Static Public Member Functions</h2></td></tr>
 <div class="ttc" id="aclasscytnx_1_1Tensor_html_a55f6e4c4106c0964f23fb06ac63d75ec"><div class="ttname"><a href="classcytnx_1_1Tensor.html#a55f6e4c4106c0964f23fb06ac63d75ec">cytnx::Tensor::at</a></div><div class="ttdeci">T &amp; at(const std::vector&lt; cytnx_uint64 &gt; &amp;locator)</div><div class="ttdoc">Get an element at specific location.</div><div class="ttdef"><b>Definition</b> Tensor.hpp:957</div></div>
 <div class="ttc" id="aclasscytnx_1_1Tensor_html_a5e2248e9babdb786167ed349df9084ae"><div class="ttname"><a href="classcytnx_1_1Tensor.html#a5e2248e9babdb786167ed349df9084ae">cytnx::Tensor::clone</a></div><div class="ttdeci">Tensor clone() const</div><div class="ttdoc">return a clone of the current Tensor.</div><div class="ttdef"><b>Definition</b> Tensor.hpp:661</div></div>
 <div class="ttc" id="aclasscytnx_1_1UniTensor_html"><div class="ttname"><a href="classcytnx_1_1UniTensor.html">cytnx::UniTensor</a></div><div class="ttdoc">An Enhanced tensor specifically designed for physical Tensor network simulation.</div><div class="ttdef"><b>Definition</b> UniTensor.hpp:2773</div></div>
-<div class="ttc" id="aclasscytnx_1_1UniTensor_html_a57743b39bcff7040134f3d895f6f18b2"><div class="ttname"><a href="#a57743b39bcff7040134f3d895f6f18b2">cytnx::UniTensor::zeros</a></div><div class="ttdeci">static UniTensor zeros(const std::vector&lt; cytnx_uint64 &gt; &amp;shape, const std::vector&lt; std::string &gt; &amp;in_labels={}, unsigned int dtype=Type.Double, int device=Device.cpu, const std::string &amp;name=&quot;&quot;)</div><div class="ttdoc">Generate a UniTensor with all elements set to zero.</div><div class="ttdef"><b>Definition</b> UniTensor.hpp:5905</div></div>
-<div class="ttc" id="aclasscytnx_1_1UniTensor_html_a6910e0251891d7289b5014b7987369ff"><div class="ttname"><a href="#a6910e0251891d7289b5014b7987369ff">cytnx::UniTensor::at</a></div><div class="ttdeci">T &amp; at(const std::vector&lt; cytnx_uint64 &gt; &amp;locator)</div><div class="ttdoc">Get an element at a specific location.</div><div class="ttdef"><b>Definition</b> UniTensor.hpp:4092</div></div>
+<div class="ttc" id="aclasscytnx_1_1UniTensor_html_a57743b39bcff7040134f3d895f6f18b2"><div class="ttname"><a href="#a57743b39bcff7040134f3d895f6f18b2">cytnx::UniTensor::zeros</a></div><div class="ttdeci">static UniTensor zeros(const std::vector&lt; cytnx_uint64 &gt; &amp;shape, const std::vector&lt; std::string &gt; &amp;in_labels={}, unsigned int dtype=Type.Double, int device=Device.cpu, const std::string &amp;name=&quot;&quot;)</div><div class="ttdoc">Generate a UniTensor with all elements set to zero.</div><div class="ttdef"><b>Definition</b> UniTensor.hpp:5930</div></div>
+<div class="ttc" id="aclasscytnx_1_1UniTensor_html_a6910e0251891d7289b5014b7987369ff"><div class="ttname"><a href="#a6910e0251891d7289b5014b7987369ff">cytnx::UniTensor::at</a></div><div class="ttdeci">T &amp; at(const std::vector&lt; cytnx_uint64 &gt; &amp;locator)</div><div class="ttdoc">Get an element at a specific location.</div><div class="ttdef"><b>Definition</b> UniTensor.hpp:4117</div></div>
 <div class="ttc" id="acytnx_8hpp_html"><div class="ttname"><a href="cytnx_8hpp.html">cytnx.hpp</a></div></div>
 <div class="ttc" id="anamespacecytnx_html"><div class="ttname"><a href="namespacecytnx.html">cytnx</a></div><div class="ttdef"><b>Definition</b> Accessor.hpp:12</div></div>
 </div><!-- fragment --> <h4>output&gt;</h4>
@@ -2732,6 +2734,35 @@ internal/advanced: not a TN operation; python surface removed per #934; see <a c
 <p>Inline version. </p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a9963c0399878d23e2a065cde39b7d666" title="Apply twists to all right bonds (&gt;= rowrank) with bond type BD_KET.">fermion_twists()</a> </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>The rowrank must be set correctly before applying this method. </dd></dl>
+
+</div>
+</div>
+<a id="adbe700a9fe2e3558b0e4357cb291a5a6" name="adbe700a9fe2e3558b0e4357cb291a5a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbe700a9fe2e3558b0e4357cb291a5a6">&#9670;&#160;</a></span>flattened_dimension()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">cytnx_uint64 cytnx::UniTensor::flattened_dimension </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the dimension of the vector space the <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> belongs to. </p>
+<p>This is the number of independent coefficients that the bonds allow:</p><ul>
+<li>dense <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>: the product of the bond dimensions;</li>
+<li>block or fermionic <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>: the sum, over all combinations of bond sectors whose total quantum number is zero, of the product of the sector degeneracies;</li>
+<li>diagonal <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>: the dimension of its first bond;</li>
+<li>rank-0 <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>: 1.</li>
+</ul>
+<p>A diagonal <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> lives in the space of diagonal tensors, so an n x n diagonal block counts n. An operator acting on a diagonal <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>, for example in a Krylov solver, must therefore return diagonal UniTensors.</p>
+<p>The value is computed from the bonds alone. It does not depend on which blocks are stored, on their contents (a block of numerical zeros counts in full), or on their memory layout. For a block <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a> it is in general smaller than the product of <a class="el" href="#a4a87af4bf568263dcd6db1376f35d97c" title="Get the shape of the UniTensor.">shape()</a>.</p>
+<p>It is the largest number of linearly independent UniTensors with these bonds, so it bounds the dimension of a Krylov space built from this <a class="el" href="classcytnx_1_1UniTensor.html" title="An Enhanced tensor specifically designed for physical Tensor network simulation.">UniTensor</a>, and it is the value <a class="el" href="classcytnx_1_1LinOp.html#a7d5704336a5a9f786a582ba0a668b521">LinOp::nx()</a> should have for an operator acting on it. </p><dl class="section return"><dt>Returns</dt><dd>cytnx_uint64 </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacecytnx.html#af7c7e1e90254bd462ca7c0d60f283fa8" title="Return the dimension of the vector space of UniTensors with the given bonds.">flattened_dimension(const std::vector&lt;Bond&gt; &amp;bonds, bool is_diag)</a> </dd></dl>
 
 </div>
 </div>

@@ -1261,6 +1261,35 @@ Shape : (4,4)
         </inbodydescription>
         <location file="include/UniTensor.hpp" line="3199" column="18" bodyfile="include/UniTensor.hpp" bodystart="3199" bodyend="3199"/>
       </memberdef>
+      <memberdef kind="function" id="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>cytnx_uint64</type>
+        <definition>cytnx_uint64 cytnx::UniTensor::flattened_dimension</definition>
+        <argsstring>() const</argsstring>
+        <name>flattened_dimension</name>
+        <qualifiedname>cytnx::UniTensor::flattened_dimension</qualifiedname>
+        <briefdescription>
+<para>Return the dimension of the vector space the <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> belongs to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is the number of independent coefficients that the bonds allow:<itemizedlist>
+<listitem><para>dense <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>: the product of the bond dimensions;</para>
+</listitem><listitem><para>block or fermionic <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>: the sum, over all combinations of bond sectors whose total quantum number is zero, of the product of the sector degeneracies;</para>
+</listitem><listitem><para>diagonal <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>: the dimension of its first bond;</para>
+</listitem><listitem><para>rank-0 <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>: 1.</para>
+</listitem></itemizedlist>
+</para>
+<para>A diagonal <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> lives in the space of diagonal tensors, so an n x n diagonal block counts n. An operator acting on a diagonal <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>, for example in a Krylov solver, must therefore return diagonal UniTensors.</para>
+<para>The value is computed from the bonds alone. It does not depend on which blocks are stored, on their contents (a block of numerical zeros counts in full), or on their memory layout. For a block <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref> it is in general smaller than the product of <ref refid="classcytnx_1_1UniTensor_1a4a87af4bf568263dcd6db1376f35d97c" kindref="member">shape()</ref>.</para>
+<para>It is the largest number of linearly independent UniTensors with these bonds, so it bounds the dimension of a Krylov space built from this <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</ref>, and it is the value <ref refid="classcytnx_1_1LinOp_1a7d5704336a5a9f786a582ba0a668b521" kindref="member">LinOp::nx()</ref> should have for an operator acting on it. <simplesect kind="return"><para>cytnx_uint64 </para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="namespacecytnx_1af7c7e1e90254bd462ca7c0d60f283fa8" kindref="member">flattened_dimension(const std::vector&lt;Bond&gt; &amp;bonds, bool is_diag)</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/UniTensor.hpp" line="3224" column="18"/>
+      </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a95239beb2137a790e5765e32060ff09f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>cytnx_uint64</type>
         <definition>cytnx_uint64 cytnx::UniTensor::rank</definition>
@@ -1277,7 +1306,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3205" column="18" bodyfile="include/UniTensor.hpp" bodystart="3205" bodyend="3205"/>
+        <location file="include/UniTensor.hpp" line="3230" column="18" bodyfile="include/UniTensor.hpp" bodystart="3230" bodyend="3230"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a373efd1b4ee3f0588f30f4795f2c5c16" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>cytnx_uint64</type>
@@ -1295,7 +1324,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3211" column="18" bodyfile="include/UniTensor.hpp" bodystart="3211" bodyend="3211"/>
+        <location file="include/UniTensor.hpp" line="3236" column="18" bodyfile="include/UniTensor.hpp" bodystart="3236" bodyend="3236"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa3a370844d981cb86c3d784ecbb573c1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>unsigned int</type>
@@ -1313,7 +1342,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3218" column="18" bodyfile="include/UniTensor.hpp" bodystart="3218" bodyend="3218"/>
+        <location file="include/UniTensor.hpp" line="3243" column="18" bodyfile="include/UniTensor.hpp" bodystart="3243" bodyend="3243"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1afe930fe1d99b1149ccb65e1003c6030b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -1333,7 +1362,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3226" column="9" bodyfile="include/UniTensor.hpp" bodystart="3226" bodyend="3226"/>
+        <location file="include/UniTensor.hpp" line="3251" column="9" bodyfile="include/UniTensor.hpp" bodystart="3251" bodyend="3251"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a233c731821bcf0064d6e536cdfe7cb22" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1351,7 +1380,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3232" column="10" bodyfile="include/UniTensor.hpp" bodystart="3232" bodyend="3232"/>
+        <location file="include/UniTensor.hpp" line="3257" column="10" bodyfile="include/UniTensor.hpp" bodystart="3257" bodyend="3257"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a27ea3c7fdbc1ba070cc5d3c2fd69920a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1369,7 +1398,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3238" column="10" bodyfile="include/UniTensor.hpp" bodystart="3238" bodyend="3238"/>
+        <location file="include/UniTensor.hpp" line="3263" column="10" bodyfile="include/UniTensor.hpp" bodystart="3263" bodyend="3263"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ac77482bbf9203def6092d531705bb517" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>cytnx_uint64</type>
@@ -1387,7 +1416,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3246" column="18" bodyfile="include/UniTensor.hpp" bodystart="3246" bodyend="3251"/>
+        <location file="include/UniTensor.hpp" line="3271" column="18" bodyfile="include/UniTensor.hpp" bodystart="3271" bodyend="3276"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad0d1924d04628a9a4951d3bb294ba4ef" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1402,7 +1431,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3256" column="10" bodyfile="include/UniTensor.hpp" bodystart="3256" bodyend="3256"/>
+        <location file="include/UniTensor.hpp" line="3281" column="10" bodyfile="include/UniTensor.hpp" bodystart="3281" bodyend="3281"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8e4a44ff5b17788458dc8cf2642f811f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -1420,7 +1449,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3263" column="9" bodyfile="include/UniTensor.hpp" bodystart="3263" bodyend="3263"/>
+        <location file="include/UniTensor.hpp" line="3288" column="9" bodyfile="include/UniTensor.hpp" bodystart="3288" bodyend="3288"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a55941f8078598076309486cc1de3d73f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -1438,7 +1467,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3269" column="17" bodyfile="include/UniTensor.hpp" bodystart="3269" bodyend="3269"/>
+        <location file="include/UniTensor.hpp" line="3294" column="17" bodyfile="include/UniTensor.hpp" bodystart="3294" bodyend="3294"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a91173048a7985caa45786a7c08f68c40" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -1458,7 +1487,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3276" column="17" bodyfile="include/UniTensor.hpp" bodystart="3276" bodyend="3276"/>
+        <location file="include/UniTensor.hpp" line="3301" column="17" bodyfile="include/UniTensor.hpp" bodystart="3301" bodyend="3301"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae7862c67c8ce93035aa7c6ffb3fc0f17" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -1478,7 +1507,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3283" column="17" bodyfile="include/UniTensor.hpp" bodystart="3283" bodyend="3283"/>
+        <location file="include/UniTensor.hpp" line="3308" column="17" bodyfile="include/UniTensor.hpp" bodystart="3308" bodyend="3308"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a1c7cfbb826a15cd3272985e6db0d9c78" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -1498,7 +1527,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3290" column="17" bodyfile="include/UniTensor.hpp" bodystart="3290" bodyend="3290"/>
+        <location file="include/UniTensor.hpp" line="3315" column="17" bodyfile="include/UniTensor.hpp" bodystart="3315" bodyend="3315"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0b2eb7bd2d16f74c43f991c2f3a64fac" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1518,7 +1547,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3297" column="10" bodyfile="include/UniTensor.hpp" bodystart="3297" bodyend="3297"/>
+        <location file="include/UniTensor.hpp" line="3322" column="10" bodyfile="include/UniTensor.hpp" bodystart="3322" bodyend="3322"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8de198d36f24c6e9d49b357632ec0c98" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1536,7 +1565,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3303" column="10" bodyfile="include/UniTensor.hpp" bodystart="3303" bodyend="3303"/>
+        <location file="include/UniTensor.hpp" line="3328" column="10" bodyfile="include/UniTensor.hpp" bodystart="3328" bodyend="3328"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a1c3cbcbe162042897fe77c9ce7632af2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1554,7 +1583,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3310" column="10" bodyfile="include/UniTensor.hpp" bodystart="3310" bodyend="3310"/>
+        <location file="include/UniTensor.hpp" line="3335" column="10" bodyfile="include/UniTensor.hpp" bodystart="3335" bodyend="3335"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a834fdcd0eaf341c351be23f8445a03bb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Symmetry" kindref="compound">Symmetry</ref> &gt;</type>
@@ -1572,7 +1601,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3317" column="17" bodyfile="include/UniTensor.hpp" bodystart="3317" bodyend="3317"/>
+        <location file="include/UniTensor.hpp" line="3342" column="17" bodyfile="include/UniTensor.hpp" bodystart="3342" bodyend="3342"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a41d3d78b0b9c4118b15925169720cfb6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const bool &amp;</type>
@@ -1592,7 +1621,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3325" column="16" bodyfile="include/UniTensor.hpp" bodystart="3325" bodyend="3325"/>
+        <location file="include/UniTensor.hpp" line="3350" column="16" bodyfile="include/UniTensor.hpp" bodystart="3350" bodyend="3350"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad46c621c998425501578d4e39d9eb3fc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::vector&lt; std::string &gt; &amp;</type>
@@ -1610,7 +1639,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3331" column="23" bodyfile="include/UniTensor.hpp" bodystart="3331" bodyend="3331"/>
+        <location file="include/UniTensor.hpp" line="3356" column="23" bodyfile="include/UniTensor.hpp" bodystart="3356" bodyend="3356"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad5ad4f4d395dd713ab70ca68d3f22ce8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>cytnx_int64</type>
@@ -1641,7 +1670,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3338" column="17" bodyfile="include/UniTensor.hpp" bodystart="3338" bodyend="3338"/>
+        <location file="include/UniTensor.hpp" line="3363" column="17" bodyfile="include/UniTensor.hpp" bodystart="3363" bodyend="3363"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1adb09a9052e76013471b08f537d0015e9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::vector&lt; <ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &gt; &amp;</type>
@@ -1659,7 +1688,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3344" column="23" bodyfile="include/UniTensor.hpp" bodystart="3344" bodyend="3344"/>
+        <location file="include/UniTensor.hpp" line="3369" column="23" bodyfile="include/UniTensor.hpp" bodystart="3369" bodyend="3369"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2708f2ba38dc5ef773f74c04f3365e53" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &amp;</type>
@@ -1677,7 +1706,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3346" column="16" bodyfile="include/UniTensor.hpp" bodystart="3346" bodyend="3346"/>
+        <location file="include/UniTensor.hpp" line="3371" column="16" bodyfile="include/UniTensor.hpp" bodystart="3371" bodyend="3371"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ac66f66cb8f02a7821f72f8ef1526cf67" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &amp;</type>
@@ -1695,7 +1724,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3347" column="10" bodyfile="include/UniTensor.hpp" bodystart="3347" bodyend="3347"/>
+        <location file="include/UniTensor.hpp" line="3372" column="10" bodyfile="include/UniTensor.hpp" bodystart="3372" bodyend="3372"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ac447c4c8eefe41ec99a0c70390dd64ae" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &amp;</type>
@@ -1713,7 +1742,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3349" column="16" bodyfile="include/UniTensor.hpp" bodystart="3349" bodyend="3349"/>
+        <location file="include/UniTensor.hpp" line="3374" column="16" bodyfile="include/UniTensor.hpp" bodystart="3374" bodyend="3374"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a951844276d1a2999d9d13474f7ba724d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref> &amp;</type>
@@ -1731,7 +1760,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3350" column="10" bodyfile="include/UniTensor.hpp" bodystart="3350" bodyend="3350"/>
+        <location file="include/UniTensor.hpp" line="3375" column="10" bodyfile="include/UniTensor.hpp" bodystart="3375" bodyend="3375"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af33ca81d4fe081fcea0ea8a2a154c852" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref></type>
@@ -1749,7 +1778,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3352" column="10" bodyfile="include/UniTensor.hpp" bodystart="3352" bodyend="3352"/>
+        <location file="include/UniTensor.hpp" line="3377" column="10" bodyfile="include/UniTensor.hpp" bodystart="3377" bodyend="3377"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a96624499b10b7c699f54dda08bc77117" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Bond" kindref="compound">Bond</ref></type>
@@ -1767,7 +1796,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3353" column="10" bodyfile="include/UniTensor.hpp" bodystart="3353" bodyend="3353"/>
+        <location file="include/UniTensor.hpp" line="3378" column="10" bodyfile="include/UniTensor.hpp" bodystart="3378" bodyend="3378"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4a87af4bf568263dcd6db1376f35d97c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; cytnx_uint64 &gt;</type>
@@ -1785,7 +1814,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3359" column="17" bodyfile="include/UniTensor.hpp" bodystart="3359" bodyend="3359"/>
+        <location file="include/UniTensor.hpp" line="3384" column="17" bodyfile="include/UniTensor.hpp" bodystart="3384" bodyend="3384"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a12cea716bcce79e026bd7d147d8eda2e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; bool &gt;</type>
@@ -1803,7 +1832,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3367" column="17" bodyfile="include/UniTensor.hpp" bodystart="3367" bodyend="3367"/>
+        <location file="include/UniTensor.hpp" line="3392" column="17" bodyfile="include/UniTensor.hpp" bodystart="3392" bodyend="3392"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aac44ae40cb93f11f673ac0c1930ae319" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1819,7 +1848,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3374" column="10" bodyfile="include/UniTensor.hpp" bodystart="3374" bodyend="3374"/>
+        <location file="include/UniTensor.hpp" line="3399" column="10" bodyfile="include/UniTensor.hpp" bodystart="3399" bodyend="3399"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad85301a279a5b403fcfd28e261f696df" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -1850,7 +1879,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3382" column="15" bodyfile="include/UniTensor.hpp" bodystart="3382" bodyend="3385"/>
+        <location file="include/UniTensor.hpp" line="3407" column="15" bodyfile="include/UniTensor.hpp" bodystart="3407" bodyend="3410"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a025f4a2d775a9892b7f86aeff364fa49" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -1885,7 +1914,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3396" column="15" bodyfile="include/UniTensor.hpp" bodystart="3396" bodyend="3400"/>
+        <location file="include/UniTensor.hpp" line="3421" column="15" bodyfile="include/UniTensor.hpp" bodystart="3421" bodyend="3425"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae1125e6627eb2f5268d5c21944d31434" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -1903,7 +1932,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3406" column="15" bodyfile="include/UniTensor.hpp" bodystart="3406" bodyend="3410"/>
+        <location file="include/UniTensor.hpp" line="3431" column="15" bodyfile="include/UniTensor.hpp" bodystart="3431" bodyend="3435"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8241712bf34eee2ce6e2963833c1a156" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -1938,7 +1967,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3421" column="15" bodyfile="include/UniTensor.hpp" bodystart="3421" bodyend="3424"/>
+        <location file="include/UniTensor.hpp" line="3446" column="15" bodyfile="include/UniTensor.hpp" bodystart="3446" bodyend="3449"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1afb9812c7247f573bf659a98f24b12715" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -1960,7 +1989,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3434" column="7" bodyfile="include/UniTensor.hpp" bodystart="3434" bodyend="3437"/>
+        <location file="include/UniTensor.hpp" line="3459" column="7" bodyfile="include/UniTensor.hpp" bodystart="3459" bodyend="3462"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8368a52036f9ff25572bd455ecece2dd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -1996,7 +2025,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3450" column="15" bodyfile="include/UniTensor.hpp" bodystart="3450" bodyend="3454"/>
+        <location file="include/UniTensor.hpp" line="3475" column="15" bodyfile="include/UniTensor.hpp" bodystart="3475" bodyend="3479"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aea30e0417a4b6552a016d77ff10cc032" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2018,7 +2047,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3464" column="7" bodyfile="include/UniTensor.hpp" bodystart="3464" bodyend="3468"/>
+        <location file="include/UniTensor.hpp" line="3489" column="7" bodyfile="include/UniTensor.hpp" bodystart="3489" bodyend="3493"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af19f7b1442c93f00f46d14b49bd4eec3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2040,7 +2069,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3474" column="15" bodyfile="include/UniTensor.hpp" bodystart="3474" bodyend="3483"/>
+        <location file="include/UniTensor.hpp" line="3499" column="15" bodyfile="include/UniTensor.hpp" bodystart="3499" bodyend="3508"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abb243634aaeecdde1c973e78fa66acbc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2062,7 +2091,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3493" column="7" bodyfile="include/UniTensor.hpp" bodystart="3493" bodyend="3502"/>
+        <location file="include/UniTensor.hpp" line="3518" column="7" bodyfile="include/UniTensor.hpp" bodystart="3518" bodyend="3527"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3fdf3353f8cf66739814b047e174edac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2083,7 +2112,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3506" column="15" bodyfile="include/UniTensor.hpp" bodystart="3506" bodyend="3514"/>
+        <location file="include/UniTensor.hpp" line="3531" column="15" bodyfile="include/UniTensor.hpp" bodystart="3531" bodyend="3539"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2c1273dcc551489e466999bb5cee57b3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2105,7 +2134,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3524" column="7" bodyfile="include/UniTensor.hpp" bodystart="3524" bodyend="3532"/>
+        <location file="include/UniTensor.hpp" line="3549" column="7" bodyfile="include/UniTensor.hpp" bodystart="3549" bodyend="3557"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9bc53d5c8da90d3c9321b1e4128c786d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2151,7 +2180,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3541" column="15" bodyfile="include/UniTensor.hpp" bodystart="3541" bodyend="3546"/>
+        <location file="include/UniTensor.hpp" line="3566" column="15" bodyfile="include/UniTensor.hpp" bodystart="3566" bodyend="3571"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7f59300d4e1226d80c701ee5181cdf49" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2178,7 +2207,7 @@ Shape : (4,4)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3557" column="7" bodyfile="include/UniTensor.hpp" bodystart="3557" bodyend="3562"/>
+        <location file="include/UniTensor.hpp" line="3582" column="7" bodyfile="include/UniTensor.hpp" bodystart="3582" bodyend="3587"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abfc0b1faeef378712dab6124dc26930f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2231,7 +2260,7 @@ std::vector&lt;std::string&gt; &amp;new_labels) const </ref>, this function set 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3579" column="15" bodyfile="include/UniTensor.hpp" bodystart="3579" bodyend="3583"/>
+        <location file="include/UniTensor.hpp" line="3604" column="15" bodyfile="include/UniTensor.hpp" bodystart="3604" bodyend="3608"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a38cb9dcf09a704aa10567f77e7354f37" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2258,7 +2287,7 @@ std::vector&lt;std::string&gt; &amp;new_labels) const </ref>, this function set 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3594" column="7" bodyfile="include/UniTensor.hpp" bodystart="3594" bodyend="3598"/>
+        <location file="include/UniTensor.hpp" line="3619" column="7" bodyfile="include/UniTensor.hpp" bodystart="3619" bodyend="3623"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aeb569a5ea02641e9814bb50004a2c534" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2284,7 +2313,7 @@ std::vector&lt;std::string&gt; &amp;new_labels) const </ref>, this function set 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3604" column="15" bodyfile="include/UniTensor.hpp" bodystart="3604" bodyend="3617"/>
+        <location file="include/UniTensor.hpp" line="3629" column="15" bodyfile="include/UniTensor.hpp" bodystart="3629" bodyend="3642"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad1e94c2ce8a085b471b4ea2e21dacc70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2311,7 +2340,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels) const </ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3629" column="7" bodyfile="include/UniTensor.hpp" bodystart="3629" bodyend="3642"/>
+        <location file="include/UniTensor.hpp" line="3654" column="7" bodyfile="include/UniTensor.hpp" bodystart="3654" bodyend="3667"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad5a368eb5eaf1223de1e63c90f7d25b2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2337,7 +2366,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels) const </ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3648" column="15" bodyfile="include/UniTensor.hpp" bodystart="3648" bodyend="3662"/>
+        <location file="include/UniTensor.hpp" line="3673" column="15" bodyfile="include/UniTensor.hpp" bodystart="3673" bodyend="3687"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ab28f13002b796f7b741574b4d5fa6644" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2364,7 +2393,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3673" column="7" bodyfile="include/UniTensor.hpp" bodystart="3673" bodyend="3687"/>
+        <location file="include/UniTensor.hpp" line="3698" column="7" bodyfile="include/UniTensor.hpp" bodystart="3698" bodyend="3712"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ace3f158d0212942e6e9b0d5d07ebbf92" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2409,7 +2438,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3703" column="15" bodyfile="include/UniTensor.hpp" bodystart="3703" bodyend="3707"/>
+        <location file="include/UniTensor.hpp" line="3728" column="15" bodyfile="include/UniTensor.hpp" bodystart="3728" bodyend="3732"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4154a0658b8d28146cb678b3d4273a34" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2452,7 +2481,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3716" column="15" bodyfile="include/UniTensor.hpp" bodystart="3716" bodyend="3719"/>
+        <location file="include/UniTensor.hpp" line="3741" column="15" bodyfile="include/UniTensor.hpp" bodystart="3741" bodyend="3744"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2a25effba33e8a35e20fbbd8c34f89f6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2495,7 +2524,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3729" column="15" bodyfile="include/UniTensor.hpp" bodystart="3729" bodyend="3732"/>
+        <location file="include/UniTensor.hpp" line="3754" column="15" bodyfile="include/UniTensor.hpp" bodystart="3754" bodyend="3757"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a89b99b81994e6be6ee5c11ed18256f59" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2540,7 +2569,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3748" column="15" bodyfile="include/UniTensor.hpp" bodystart="3748" bodyend="3752"/>
+        <location file="include/UniTensor.hpp" line="3773" column="15" bodyfile="include/UniTensor.hpp" bodystart="3773" bodyend="3777"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a61e40e264c721245ffeaaa548b86c435" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2573,7 +2602,7 @@ std::initializer_list&lt;char *&gt; &amp;new_labels)</ref><linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3760" column="15" bodyfile="include/UniTensor.hpp" bodystart="3760" bodyend="3768"/>
+        <location file="include/UniTensor.hpp" line="3785" column="15" bodyfile="include/UniTensor.hpp" bodystart="3785" bodyend="3793"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa2bc7b8d77bd97e608abc427174d1916" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2620,7 +2649,7 @@ cytnx_int64 &amp;rowrank) instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3778" column="15" bodyfile="include/UniTensor.hpp" bodystart="3778" bodyend="3783"/>
+        <location file="include/UniTensor.hpp" line="3803" column="15" bodyfile="include/UniTensor.hpp" bodystart="3803" bodyend="3808"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa37f4ea9814e1ddb2983e5163aa0ca2d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2664,7 +2693,7 @@ cytnx_int64 &amp;rowrank) instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3791" column="15" bodyfile="include/UniTensor.hpp" bodystart="3791" bodyend="3796"/>
+        <location file="include/UniTensor.hpp" line="3816" column="15" bodyfile="include/UniTensor.hpp" bodystart="3816" bodyend="3821"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a1a6cdc0c1eeed7e4f75dff08c39c4d1d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2693,7 +2722,7 @@ cytnx_int64 &amp;rowrank) instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3803" column="15" bodyfile="include/UniTensor.hpp" bodystart="3803" bodyend="3811"/>
+        <location file="include/UniTensor.hpp" line="3828" column="15" bodyfile="include/UniTensor.hpp" bodystart="3828" bodyend="3836"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4afc2458fa79ed4fa95bfb259ddc9745" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2738,7 +2767,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3820" column="15" bodyfile="include/UniTensor.hpp" bodystart="3820" bodyend="3823"/>
+        <location file="include/UniTensor.hpp" line="3845" column="15" bodyfile="include/UniTensor.hpp" bodystart="3845" bodyend="3848"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ac32ef9d113b470bbbab92f9566f6b4a5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2782,7 +2811,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3831" column="15" bodyfile="include/UniTensor.hpp" bodystart="3831" bodyend="3834"/>
+        <location file="include/UniTensor.hpp" line="3856" column="15" bodyfile="include/UniTensor.hpp" bodystart="3856" bodyend="3859"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6ec88d6c44efad569cc8a334eb4f5b71" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2831,7 +2860,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3849" column="15" bodyfile="include/UniTensor.hpp" bodystart="3849" bodyend="3854"/>
+        <location file="include/UniTensor.hpp" line="3874" column="15" bodyfile="include/UniTensor.hpp" bodystart="3874" bodyend="3879"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a22bcc9498a3cc022c5b30085abf3d3b2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2877,7 +2906,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3867" column="15" bodyfile="include/UniTensor.hpp" bodystart="3867" bodyend="3872"/>
+        <location file="include/UniTensor.hpp" line="3892" column="15" bodyfile="include/UniTensor.hpp" bodystart="3892" bodyend="3897"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a995484b1462e5477ef2194c6511dbd28" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -2906,7 +2935,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3879" column="15" bodyfile="include/UniTensor.hpp" bodystart="3879" bodyend="3887"/>
+        <location file="include/UniTensor.hpp" line="3904" column="15" bodyfile="include/UniTensor.hpp" bodystart="3904" bodyend="3912"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2e4fbeb81522f5307918677295410c84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2953,7 +2982,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3901" column="15" bodyfile="include/UniTensor.hpp" bodystart="3901" bodyend="3905"/>
+        <location file="include/UniTensor.hpp" line="3926" column="15" bodyfile="include/UniTensor.hpp" bodystart="3926" bodyend="3930"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a87ecd1df0ac84d722200edc813026061" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -2999,7 +3028,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3918" column="15" bodyfile="include/UniTensor.hpp" bodystart="3918" bodyend="3922"/>
+        <location file="include/UniTensor.hpp" line="3943" column="15" bodyfile="include/UniTensor.hpp" bodystart="3943" bodyend="3947"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3e9e54bca2cdb1a9065381ff37b77784" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3030,7 +3059,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3932" column="15" bodyfile="include/UniTensor.hpp" bodystart="3932" bodyend="3936"/>
+        <location file="include/UniTensor.hpp" line="3957" column="15" bodyfile="include/UniTensor.hpp" bodystart="3957" bodyend="3961"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aaee1c16532dc9e8b98eac125f0609146" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3061,7 +3090,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3945" column="15" bodyfile="include/UniTensor.hpp" bodystart="3945" bodyend="3949"/>
+        <location file="include/UniTensor.hpp" line="3970" column="15" bodyfile="include/UniTensor.hpp" bodystart="3970" bodyend="3974"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3df67737a297fe5c50a90416a44cea0d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3092,7 +3121,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3955" column="15" bodyfile="include/UniTensor.hpp" bodystart="3955" bodyend="3958"/>
+        <location file="include/UniTensor.hpp" line="3980" column="15" bodyfile="include/UniTensor.hpp" bodystart="3980" bodyend="3983"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5d40faf5a5054b1ba4ed71f1038e324a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3123,7 +3152,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3964" column="15" bodyfile="include/UniTensor.hpp" bodystart="3964" bodyend="3967"/>
+        <location file="include/UniTensor.hpp" line="3989" column="15" bodyfile="include/UniTensor.hpp" bodystart="3989" bodyend="3992"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9963c0399878d23e2a065cde39b7d666" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3141,7 +3170,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3983" column="15" bodyfile="include/UniTensor.hpp" bodystart="3983" bodyend="3987"/>
+        <location file="include/UniTensor.hpp" line="4008" column="15" bodyfile="include/UniTensor.hpp" bodystart="4008" bodyend="4012"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a707bb81afd05ea12616e5632ffa19b09" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3161,7 +3190,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="3993" column="15" bodyfile="include/UniTensor.hpp" bodystart="3993" bodyend="3996"/>
+        <location file="include/UniTensor.hpp" line="4018" column="15" bodyfile="include/UniTensor.hpp" bodystart="4018" bodyend="4021"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a78d8b11e2327e3323c23c5f8e098c165" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3181,7 +3210,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4004" column="15" bodyfile="include/UniTensor.hpp" bodystart="4004" bodyend="4008"/>
+        <location file="include/UniTensor.hpp" line="4029" column="15" bodyfile="include/UniTensor.hpp" bodystart="4029" bodyend="4033"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2448c0224588af16cb4ed755d8ee5899" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3199,7 +3228,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4014" column="15" bodyfile="include/UniTensor.hpp" bodystart="4014" bodyend="4017"/>
+        <location file="include/UniTensor.hpp" line="4039" column="15" bodyfile="include/UniTensor.hpp" bodystart="4039" bodyend="4042"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aaf4a3d47266f9dc87954571ab0b9f3e7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3219,7 +3248,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4027" column="15" bodyfile="include/UniTensor.hpp" bodystart="4027" bodyend="4031"/>
+        <location file="include/UniTensor.hpp" line="4052" column="15" bodyfile="include/UniTensor.hpp" bodystart="4052" bodyend="4056"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7d475e79fff54d3ef9e6a926ed65c3e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3237,7 +3266,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4038" column="15" bodyfile="include/UniTensor.hpp" bodystart="4038" bodyend="4041"/>
+        <location file="include/UniTensor.hpp" line="4063" column="15" bodyfile="include/UniTensor.hpp" bodystart="4063" bodyend="4066"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad199aeff72a9389dd16e11cb7b3a8746" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -3267,7 +3296,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4047" column="10" bodyfile="include/UniTensor.hpp" bodystart="4047" bodyend="4049"/>
+        <location file="include/UniTensor.hpp" line="4072" column="10" bodyfile="include/UniTensor.hpp" bodystart="4072" bodyend="4074"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae3635708a51d75cde30af3a6bb87fe9a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -3297,7 +3326,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4055" column="10" bodyfile="include/UniTensor.hpp" bodystart="4055" bodyend="4055"/>
+        <location file="include/UniTensor.hpp" line="4080" column="10" bodyfile="include/UniTensor.hpp" bodystart="4080" bodyend="4080"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a05ae9cbc839846845f8cc5f10768c03b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -3339,7 +3368,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4062" column="10" bodyfile="include/UniTensor.hpp" bodystart="4062" bodyend="4064"/>
+        <location file="include/UniTensor.hpp" line="4087" column="10" bodyfile="include/UniTensor.hpp" bodystart="4087" bodyend="4089"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a89eebf30816d3f443c4c7c698de27a68" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -3357,7 +3386,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4072" column="15" bodyfile="include/UniTensor.hpp" bodystart="4072" bodyend="4075"/>
+        <location file="include/UniTensor.hpp" line="4097" column="15" bodyfile="include/UniTensor.hpp" bodystart="4097" bodyend="4100"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aaccbad43729ab4e2bc8ac56925a71d6c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -3371,7 +3400,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4077" column="15" bodyfile="include/UniTensor.hpp" bodystart="4077" bodyend="4081"/>
+        <location file="include/UniTensor.hpp" line="4102" column="15" bodyfile="include/UniTensor.hpp" bodystart="4102" bodyend="4106"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6910e0251891d7289b5014b7987369ff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3409,7 +3438,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4092" column="7" bodyfile="include/UniTensor.hpp" bodystart="4092" bodyend="4108"/>
+        <location file="include/UniTensor.hpp" line="4117" column="7" bodyfile="include/UniTensor.hpp" bodystart="4117" bodyend="4133"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7d514b8969ce13d75fa49447ac7f1b6c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3447,7 +3476,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4119" column="13" bodyfile="include/UniTensor.hpp" bodystart="4119" bodyend="4135"/>
+        <location file="include/UniTensor.hpp" line="4144" column="13" bodyfile="include/UniTensor.hpp" bodystart="4144" bodyend="4160"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2ba246ff5f51332d0fa82b5d9e45821d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3474,7 +3503,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4138" column="13" bodyfile="include/UniTensor.hpp" bodystart="4138" bodyend="4158"/>
+        <location file="include/UniTensor.hpp" line="4163" column="13" bodyfile="include/UniTensor.hpp" bodystart="4163" bodyend="4183"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2e84c1f6405e21759ea08f35cf4efb04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -3501,7 +3530,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4160" column="7" bodyfile="include/UniTensor.hpp" bodystart="4160" bodyend="4179"/>
+        <location file="include/UniTensor.hpp" line="4185" column="7" bodyfile="include/UniTensor.hpp" bodystart="4185" bodyend="4204"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1afbc92cb5b89de62af024d2a7892511ca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Scalar::Sproxy</type>
@@ -3523,7 +3552,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4188" column="26" bodyfile="include/UniTensor.hpp" bodystart="4188" bodyend="4202"/>
+        <location file="include/UniTensor.hpp" line="4213" column="26" bodyfile="include/UniTensor.hpp" bodystart="4213" bodyend="4227"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5e01dc0a9ed6cbada0635744a935911c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Scalar::Sproxy</type>
@@ -3545,7 +3574,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4211" column="20" bodyfile="include/UniTensor.hpp" bodystart="4211" bodyend="4225"/>
+        <location file="include/UniTensor.hpp" line="4236" column="20" bodyfile="include/UniTensor.hpp" bodystart="4236" bodyend="4250"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4b38acce3f290ada6517213c53bfcd26" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Scalar::Sproxy</type>
@@ -3567,7 +3596,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4227" column="20" bodyfile="include/UniTensor.hpp" bodystart="4227" bodyend="4247"/>
+        <location file="include/UniTensor.hpp" line="4252" column="20" bodyfile="include/UniTensor.hpp" bodystart="4252" bodyend="4272"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a572870a9af62c61f5c089ea9aa9841f8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const Scalar::Sproxy</type>
@@ -3589,7 +3618,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4249" column="26" bodyfile="include/UniTensor.hpp" bodystart="4249" bodyend="4269"/>
+        <location file="include/UniTensor.hpp" line="4274" column="26" bodyfile="include/UniTensor.hpp" bodystart="4274" bodyend="4294"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7d4df6dffeca0fd8eafdb9d766813f84" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3623,7 +3652,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4280" column="12" bodyfile="include/UniTensor.hpp" bodystart="4280" bodyend="4280"/>
+        <location file="include/UniTensor.hpp" line="4305" column="12" bodyfile="include/UniTensor.hpp" bodystart="4305" bodyend="4305"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2406cf0250175887be132de18b054953" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3669,7 +3698,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4294" column="12" bodyfile="include/UniTensor.hpp" bodystart="4294" bodyend="4296"/>
+        <location file="include/UniTensor.hpp" line="4319" column="12" bodyfile="include/UniTensor.hpp" bodystart="4319" bodyend="4321"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0e25cd5c5ea43d8f2c7fda2d2bf671e3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3696,7 +3725,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4298" column="12" bodyfile="include/UniTensor.hpp" bodystart="4298" bodyend="4323"/>
+        <location file="include/UniTensor.hpp" line="4323" column="12" bodyfile="include/UniTensor.hpp" bodystart="4323" bodyend="4348"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ade05006453466e38fd989f7e37488a62" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3722,7 +3751,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4329" column="12" bodyfile="include/UniTensor.hpp" bodystart="4329" bodyend="4333"/>
+        <location file="include/UniTensor.hpp" line="4354" column="12" bodyfile="include/UniTensor.hpp" bodystart="4354" bodyend="4358"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad302bde0659e76d94265278c39362547" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3748,7 +3777,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4339" column="12" bodyfile="include/UniTensor.hpp" bodystart="4339" bodyend="4342"/>
+        <location file="include/UniTensor.hpp" line="4364" column="12" bodyfile="include/UniTensor.hpp" bodystart="4364" bodyend="4367"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1adb181f580f4cc90333eaf40ec0229063" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3775,7 +3804,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4344" column="12" bodyfile="include/UniTensor.hpp" bodystart="4344" bodyend="4348"/>
+        <location file="include/UniTensor.hpp" line="4369" column="12" bodyfile="include/UniTensor.hpp" bodystart="4369" bodyend="4373"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abee44516bc18f72b726500bc2bb4872f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -3809,7 +3838,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4358" column="18" bodyfile="include/UniTensor.hpp" bodystart="4358" bodyend="4360"/>
+        <location file="include/UniTensor.hpp" line="4383" column="18" bodyfile="include/UniTensor.hpp" bodystart="4383" bodyend="4385"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1affb7a9d6dcbf5cdda50187ea0e01ecd3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -3833,7 +3862,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4366" column="12" bodyfile="include/UniTensor.hpp" bodystart="4366" bodyend="4366"/>
+        <location file="include/UniTensor.hpp" line="4391" column="12" bodyfile="include/UniTensor.hpp" bodystart="4391" bodyend="4391"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2ce35ddc36f7536bd9621402a3562679" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -3879,7 +3908,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4379" column="12" bodyfile="include/UniTensor.hpp" bodystart="4379" bodyend="4381"/>
+        <location file="include/UniTensor.hpp" line="4404" column="12" bodyfile="include/UniTensor.hpp" bodystart="4404" bodyend="4406"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9018f0b377ce8caee1f83e432a43c19d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -3939,7 +3968,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4401" column="12" bodyfile="include/UniTensor.hpp" bodystart="4401" bodyend="4428"/>
+        <location file="include/UniTensor.hpp" line="4426" column="12" bodyfile="include/UniTensor.hpp" bodystart="4426" bodyend="4453"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a041d8bb8a591e889b612024d35efa8b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -3965,7 +3994,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4433" column="12" bodyfile="include/UniTensor.hpp" bodystart="4433" bodyend="4436"/>
+        <location file="include/UniTensor.hpp" line="4458" column="12" bodyfile="include/UniTensor.hpp" bodystart="4458" bodyend="4461"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a05ac175c87cb251d34479eb2ac51dc61" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -3991,7 +4020,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4441" column="12" bodyfile="include/UniTensor.hpp" bodystart="4441" bodyend="4444"/>
+        <location file="include/UniTensor.hpp" line="4466" column="12" bodyfile="include/UniTensor.hpp" bodystart="4466" bodyend="4469"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aaaabd8979a936e3fdddb77a1e2651e9f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -4018,7 +4047,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4446" column="12" bodyfile="include/UniTensor.hpp" bodystart="4446" bodyend="4450"/>
+        <location file="include/UniTensor.hpp" line="4471" column="12" bodyfile="include/UniTensor.hpp" bodystart="4471" bodyend="4475"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4ec447c20a8c5f9dda75daab89e1d31a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -4044,7 +4073,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4457" column="18" bodyfile="include/UniTensor.hpp" bodystart="4457" bodyend="4460"/>
+        <location file="include/UniTensor.hpp" line="4482" column="18" bodyfile="include/UniTensor.hpp" bodystart="4482" bodyend="4485"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ab8db9033c7662fa4870256ee112e3d4b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -4070,7 +4099,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4465" column="18" bodyfile="include/UniTensor.hpp" bodystart="4465" bodyend="4469"/>
+        <location file="include/UniTensor.hpp" line="4490" column="18" bodyfile="include/UniTensor.hpp" bodystart="4490" bodyend="4494"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8f1abdea2e18db9c5eeb6fcb3a49f11a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &amp;</type>
@@ -4096,7 +4125,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4474" column="18" bodyfile="include/UniTensor.hpp" bodystart="4474" bodyend="4478"/>
+        <location file="include/UniTensor.hpp" line="4499" column="18" bodyfile="include/UniTensor.hpp" bodystart="4499" bodyend="4503"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a18f7a36047f964adf220d92dafbef3c8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt;</type>
@@ -4121,7 +4150,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4493" column="17" bodyfile="include/UniTensor.hpp" bodystart="4493" bodyend="4493"/>
+        <location file="include/UniTensor.hpp" line="4518" column="17" bodyfile="include/UniTensor.hpp" bodystart="4518" bodyend="4518"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ab201df6580c4b3c912b2789f693a9172" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt; &amp;</type>
@@ -4155,7 +4184,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4504" column="23" bodyfile="include/UniTensor.hpp" bodystart="4504" bodyend="4506"/>
+        <location file="include/UniTensor.hpp" line="4529" column="23" bodyfile="include/UniTensor.hpp" bodystart="4529" bodyend="4531"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0586ff59c33eda6cc9fbb3ea25cb3aca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref> &gt; &amp;</type>
@@ -4177,7 +4206,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4512" column="17" bodyfile="include/UniTensor.hpp" bodystart="4512" bodyend="4514"/>
+        <location file="include/UniTensor.hpp" line="4537" column="17" bodyfile="include/UniTensor.hpp" bodystart="4537" bodyend="4539"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9c894a11bd5e9a1d5c042c5bb61c8e48" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4221,7 +4250,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4525" column="15" bodyfile="include/UniTensor.hpp" bodystart="4525" bodyend="4528"/>
+        <location file="include/UniTensor.hpp" line="4550" column="15" bodyfile="include/UniTensor.hpp" bodystart="4550" bodyend="4553"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0eaa545881f5de347199910555b9532f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4251,7 +4280,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4539" column="7" bodyfile="include/UniTensor.hpp" bodystart="4539" bodyend="4542"/>
+        <location file="include/UniTensor.hpp" line="4564" column="7" bodyfile="include/UniTensor.hpp" bodystart="4564" bodyend="4567"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3858de1d359d85ecdaa54bb7d73a75a3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4294,7 +4323,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4553" column="15" bodyfile="include/UniTensor.hpp" bodystart="4553" bodyend="4556"/>
+        <location file="include/UniTensor.hpp" line="4578" column="15" bodyfile="include/UniTensor.hpp" bodystart="4578" bodyend="4581"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9df943e88dec88c5ee1a9723797d9179" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4324,7 +4353,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4567" column="7" bodyfile="include/UniTensor.hpp" bodystart="4567" bodyend="4570"/>
+        <location file="include/UniTensor.hpp" line="4592" column="7" bodyfile="include/UniTensor.hpp" bodystart="4592" bodyend="4595"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5771a65dbc78c563fd1556af159d3adb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4354,7 +4383,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4580" column="15" bodyfile="include/UniTensor.hpp" bodystart="4580" bodyend="4606"/>
+        <location file="include/UniTensor.hpp" line="4605" column="15" bodyfile="include/UniTensor.hpp" bodystart="4605" bodyend="4631"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1addf4ec2c8db5c4172eb8bc5acb843665" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4389,7 +4418,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4618" column="7" bodyfile="include/UniTensor.hpp" bodystart="4618" bodyend="4621"/>
+        <location file="include/UniTensor.hpp" line="4643" column="7" bodyfile="include/UniTensor.hpp" bodystart="4643" bodyend="4646"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a79aa757a759a1427c6d0a9f525e3632b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4420,7 +4449,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4632" column="15" bodyfile="include/UniTensor.hpp" bodystart="4632" bodyend="4635"/>
+        <location file="include/UniTensor.hpp" line="4657" column="15" bodyfile="include/UniTensor.hpp" bodystart="4657" bodyend="4660"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a085299bccf586326e0b82b434255e3c1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4450,7 +4479,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4646" column="15" bodyfile="include/UniTensor.hpp" bodystart="4646" bodyend="4649"/>
+        <location file="include/UniTensor.hpp" line="4671" column="15" bodyfile="include/UniTensor.hpp" bodystart="4671" bodyend="4674"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a94e1b0c5abad291972ad29598cfd4bbd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4480,7 +4509,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4660" column="7" bodyfile="include/UniTensor.hpp" bodystart="4660" bodyend="4663"/>
+        <location file="include/UniTensor.hpp" line="4685" column="7" bodyfile="include/UniTensor.hpp" bodystart="4685" bodyend="4688"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6c19f2c2119009097a4b9f26151cc4aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4512,7 +4541,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4673" column="15" bodyfile="include/UniTensor.hpp" bodystart="4673" bodyend="4701"/>
+        <location file="include/UniTensor.hpp" line="4698" column="15" bodyfile="include/UniTensor.hpp" bodystart="4698" bodyend="4726"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae9cda7e4b96ae82e7d8e4eea3b8d17f3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4547,7 +4576,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4713" column="7" bodyfile="include/UniTensor.hpp" bodystart="4713" bodyend="4716"/>
+        <location file="include/UniTensor.hpp" line="4738" column="7" bodyfile="include/UniTensor.hpp" bodystart="4738" bodyend="4741"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a2e2d7f3137bb1cfb26e6a19acbc9563e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4587,7 +4616,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4733" column="15" bodyfile="include/UniTensor.hpp" bodystart="4733" bodyend="4737"/>
+        <location file="include/UniTensor.hpp" line="4758" column="15" bodyfile="include/UniTensor.hpp" bodystart="4758" bodyend="4762"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a467e637ee3f32199e16afef477625beb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4609,7 +4638,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4743" column="15" bodyfile="include/UniTensor.hpp" bodystart="4743" bodyend="4747"/>
+        <location file="include/UniTensor.hpp" line="4768" column="15" bodyfile="include/UniTensor.hpp" bodystart="4768" bodyend="4772"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6ba0946b8addb3591c1b629c6273cbad" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4627,7 +4656,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4748" column="15" bodyfile="include/UniTensor.hpp" bodystart="4748" bodyend="4751"/>
+        <location file="include/UniTensor.hpp" line="4773" column="15" bodyfile="include/UniTensor.hpp" bodystart="4773" bodyend="4776"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af0f31b97cff92e6502f0d3b3a2e2a0bf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4645,7 +4674,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4752" column="15" bodyfile="include/UniTensor.hpp" bodystart="4752" bodyend="4758"/>
+        <location file="include/UniTensor.hpp" line="4777" column="15" bodyfile="include/UniTensor.hpp" bodystart="4777" bodyend="4783"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a66972866bb3e7ea1668ebded55e5f9bb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4663,7 +4692,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4759" column="15" bodyfile="include/UniTensor.hpp" bodystart="4759" bodyend="4762"/>
+        <location file="include/UniTensor.hpp" line="4784" column="15" bodyfile="include/UniTensor.hpp" bodystart="4784" bodyend="4787"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5ae4f4974c26ef7fe69a2a2870c07576" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4715,7 +4744,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4780" column="15" bodyfile="include/UniTensor.hpp" bodystart="4780" bodyend="4783"/>
+        <location file="include/UniTensor.hpp" line="4805" column="15" bodyfile="include/UniTensor.hpp" bodystart="4805" bodyend="4808"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a34b74115c5fdede1d4712bd66f6ee152" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4737,7 +4766,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4784" column="15" bodyfile="include/UniTensor.hpp" bodystart="4784" bodyend="4794"/>
+        <location file="include/UniTensor.hpp" line="4809" column="15" bodyfile="include/UniTensor.hpp" bodystart="4809" bodyend="4819"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a18226194a82791cfa6f661293b25d101" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4781,7 +4810,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4803" column="15" bodyfile="include/UniTensor.hpp" bodystart="4803" bodyend="4807"/>
+        <location file="include/UniTensor.hpp" line="4828" column="15" bodyfile="include/UniTensor.hpp" bodystart="4828" bodyend="4832"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad0984371a4b623a9d8f3ac090aae38f5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4810,7 +4839,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4815" column="15" bodyfile="include/UniTensor.hpp" bodystart="4815" bodyend="4819"/>
+        <location file="include/UniTensor.hpp" line="4840" column="15" bodyfile="include/UniTensor.hpp" bodystart="4840" bodyend="4844"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4aeec131076ae541e8be7cdb930e151b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -4832,7 +4861,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4831" column="15" bodyfile="include/UniTensor.hpp" bodystart="4831" bodyend="4835"/>
+        <location file="include/UniTensor.hpp" line="4856" column="15" bodyfile="include/UniTensor.hpp" bodystart="4856" bodyend="4860"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7865ac8753d490640054dcee930ff9ec" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4850,7 +4879,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4841" column="15" bodyfile="include/UniTensor.hpp" bodystart="4841" bodyend="4844"/>
+        <location file="include/UniTensor.hpp" line="4866" column="15" bodyfile="include/UniTensor.hpp" bodystart="4866" bodyend="4869"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aaadfa8d665c76353ea6eef35d5be976d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -4880,7 +4909,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4855" column="7" bodyfile="include/UniTensor.hpp" bodystart="4855" bodyend="4858"/>
+        <location file="include/UniTensor.hpp" line="4880" column="7" bodyfile="include/UniTensor.hpp" bodystart="4880" bodyend="4883"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a893a7715779cd9b7369ac2e0011aee99" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -4907,7 +4936,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4869" column="7" bodyfile="include/UniTensor.hpp" bodystart="4869" bodyend="4871"/>
+        <location file="include/UniTensor.hpp" line="4894" column="7" bodyfile="include/UniTensor.hpp" bodystart="4894" bodyend="4896"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a286ea6434384864cc38f3b4c0736fdc9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -4934,7 +4963,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4882" column="7" bodyfile="include/UniTensor.hpp" bodystart="4882" bodyend="4884"/>
+        <location file="include/UniTensor.hpp" line="4907" column="7" bodyfile="include/UniTensor.hpp" bodystart="4907" bodyend="4909"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7aa27b93bde18e51a81a05f4e8506e85" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -4986,7 +5015,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4898" column="15" bodyfile="include/UniTensor.hpp" bodystart="4898" bodyend="4901"/>
+        <location file="include/UniTensor.hpp" line="4923" column="15" bodyfile="include/UniTensor.hpp" bodystart="4923" bodyend="4926"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5973e280f877ec8c24e0c2c478326ed6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5038,7 +5067,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4915" column="15" bodyfile="include/UniTensor.hpp" bodystart="4915" bodyend="4920"/>
+        <location file="include/UniTensor.hpp" line="4940" column="15" bodyfile="include/UniTensor.hpp" bodystart="4940" bodyend="4945"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abb9e74ecee1a85af02b7f2a8e835c969" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5105,7 +5134,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4940" column="15" bodyfile="include/UniTensor.hpp" bodystart="4940" bodyend="4945"/>
+        <location file="include/UniTensor.hpp" line="4965" column="15" bodyfile="include/UniTensor.hpp" bodystart="4965" bodyend="4970"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a60f413988532b115c5323b6f7dc1be6b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -5127,7 +5156,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4972" column="10" bodyfile="include/UniTensor.hpp" bodystart="4972" bodyend="4977"/>
+        <location file="include/UniTensor.hpp" line="4997" column="10" bodyfile="include/UniTensor.hpp" bodystart="4997" bodyend="5002"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa163e81ce65c07d61886eb25a54fdeb2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5167,7 +5196,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="4998" column="15" bodyfile="include/UniTensor.hpp" bodystart="4998" bodyend="5001"/>
+        <location file="include/UniTensor.hpp" line="5023" column="15" bodyfile="include/UniTensor.hpp" bodystart="5023" bodyend="5026"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a844dc64c7eb7a93664084b7e1154722f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5207,7 +5236,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5022" column="15" bodyfile="include/UniTensor.hpp" bodystart="5022" bodyend="5025"/>
+        <location file="include/UniTensor.hpp" line="5047" column="15" bodyfile="include/UniTensor.hpp" bodystart="5047" bodyend="5050"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abaec2f79addf171c581ab58b3fc043cc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5247,7 +5276,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5046" column="15" bodyfile="include/UniTensor.hpp" bodystart="5046" bodyend="5049"/>
+        <location file="include/UniTensor.hpp" line="5071" column="15" bodyfile="include/UniTensor.hpp" bodystart="5071" bodyend="5074"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a932ec2b2408783aec6a7ac66b58bc1aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5287,7 +5316,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5070" column="15" bodyfile="include/UniTensor.hpp" bodystart="5070" bodyend="5073"/>
+        <location file="include/UniTensor.hpp" line="5095" column="15" bodyfile="include/UniTensor.hpp" bodystart="5095" bodyend="5098"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5a5a5366d5da8a7658611e2c981145cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5322,7 +5351,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5085" column="15" bodyfile="include/UniTensor.hpp" bodystart="5085" bodyend="5088"/>
+        <location file="include/UniTensor.hpp" line="5110" column="15" bodyfile="include/UniTensor.hpp" bodystart="5110" bodyend="5113"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa68c141ac062702ef294813e7c6f8836" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5357,7 +5386,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5100" column="15" bodyfile="include/UniTensor.hpp" bodystart="5100" bodyend="5103"/>
+        <location file="include/UniTensor.hpp" line="5125" column="15" bodyfile="include/UniTensor.hpp" bodystart="5125" bodyend="5128"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a404dcfd69cceaf9339acbe2a2380eb2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5392,7 +5421,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5115" column="15" bodyfile="include/UniTensor.hpp" bodystart="5115" bodyend="5118"/>
+        <location file="include/UniTensor.hpp" line="5140" column="15" bodyfile="include/UniTensor.hpp" bodystart="5140" bodyend="5143"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a938c80d6a0739b6ae90e2d6bb047bf64" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5427,7 +5456,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5130" column="15" bodyfile="include/UniTensor.hpp" bodystart="5130" bodyend="5133"/>
+        <location file="include/UniTensor.hpp" line="5155" column="15" bodyfile="include/UniTensor.hpp" bodystart="5155" bodyend="5158"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af8db9e12557098f0c424dabfb3a45ac3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5467,7 +5496,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5154" column="15"/>
+        <location file="include/UniTensor.hpp" line="5179" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a45ca59d3ef14450292fdb6bd188157fe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5502,7 +5531,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5166" column="15"/>
+        <location file="include/UniTensor.hpp" line="5191" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1acf6c7e5d9923a6fb2955c0ea1e7a9b3d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5542,7 +5571,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5187" column="15"/>
+        <location file="include/UniTensor.hpp" line="5212" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3d6da382b5cd47f26426830403363b8d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5577,7 +5606,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5199" column="15"/>
+        <location file="include/UniTensor.hpp" line="5224" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0c7fb1da6efa33d60f21a823485555af" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5617,7 +5646,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5220" column="15"/>
+        <location file="include/UniTensor.hpp" line="5245" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad3a2346fdbf029f9f60c1ea3427a31bf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5652,7 +5681,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5232" column="15"/>
+        <location file="include/UniTensor.hpp" line="5257" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aed5727a9b976bb792e421f325fc7d9b7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5692,7 +5721,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5253" column="15"/>
+        <location file="include/UniTensor.hpp" line="5278" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3baa0bc609bc2bc402cddfb26efb4cd8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -5727,7 +5756,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5265" column="15"/>
+        <location file="include/UniTensor.hpp" line="5290" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a3d328126eaf4f8ac2854f96cba81d592" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1Tensor" kindref="compound">Tensor</ref></type>
@@ -5747,7 +5776,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5276" column="13" bodyfile="include/UniTensor.hpp" bodystart="5276" bodyend="5278"/>
+        <location file="include/UniTensor.hpp" line="5301" column="13" bodyfile="include/UniTensor.hpp" bodystart="5301" bodyend="5303"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abb5b13105b05303757eb673071d3671f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Scalar</type>
@@ -5766,7 +5795,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5290" column="12" bodyfile="include/UniTensor.hpp" bodystart="5290" bodyend="5290"/>
+        <location file="include/UniTensor.hpp" line="5315" column="12" bodyfile="include/UniTensor.hpp" bodystart="5315" bodyend="5315"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a165f096bd0b248c9a96da1db287e1bf7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5802,7 +5831,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5307" column="15" bodyfile="include/UniTensor.hpp" bodystart="5307" bodyend="5310"/>
+        <location file="include/UniTensor.hpp" line="5332" column="15" bodyfile="include/UniTensor.hpp" bodystart="5332" bodyend="5335"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa750cf27fca09d332c3af8a47c177d50" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5838,7 +5867,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5327" column="15" bodyfile="include/UniTensor.hpp" bodystart="5327" bodyend="5330"/>
+        <location file="include/UniTensor.hpp" line="5352" column="15" bodyfile="include/UniTensor.hpp" bodystart="5352" bodyend="5355"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a05c0070bc928da52ea57b555d0ccf6e5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5874,7 +5903,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5347" column="15" bodyfile="include/UniTensor.hpp" bodystart="5347" bodyend="5350"/>
+        <location file="include/UniTensor.hpp" line="5372" column="15" bodyfile="include/UniTensor.hpp" bodystart="5372" bodyend="5375"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a027a174c6e9cda2116a7cfbdcec8f9ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5910,7 +5939,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5367" column="15" bodyfile="include/UniTensor.hpp" bodystart="5367" bodyend="5370"/>
+        <location file="include/UniTensor.hpp" line="5392" column="15" bodyfile="include/UniTensor.hpp" bodystart="5392" bodyend="5395"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a92924aa4eb84c12bfd3037013819506b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5943,7 +5972,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5382" column="15" bodyfile="include/UniTensor.hpp" bodystart="5382" bodyend="5385"/>
+        <location file="include/UniTensor.hpp" line="5407" column="15" bodyfile="include/UniTensor.hpp" bodystart="5407" bodyend="5410"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a370694872953cb1f18e6edbc02eecc62" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -5976,7 +6005,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5397" column="15" bodyfile="include/UniTensor.hpp" bodystart="5397" bodyend="5400"/>
+        <location file="include/UniTensor.hpp" line="5422" column="15" bodyfile="include/UniTensor.hpp" bodystart="5422" bodyend="5425"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a417fdf4a2037612bbac8e24395c8f44d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6009,7 +6038,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5412" column="15" bodyfile="include/UniTensor.hpp" bodystart="5412" bodyend="5415"/>
+        <location file="include/UniTensor.hpp" line="5437" column="15" bodyfile="include/UniTensor.hpp" bodystart="5437" bodyend="5440"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a7dbc2894cce5dbc7b8b434e99e653016" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6042,7 +6071,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5427" column="15" bodyfile="include/UniTensor.hpp" bodystart="5427" bodyend="5430"/>
+        <location file="include/UniTensor.hpp" line="5452" column="15" bodyfile="include/UniTensor.hpp" bodystart="5452" bodyend="5455"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1acdc2a73c9d270bbb33091f2fbf92b046" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6091,7 +6120,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5456" column="15"/>
+        <location file="include/UniTensor.hpp" line="5481" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8c989c263d0875976dc5b2c3b3aabafc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6140,7 +6169,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5482" column="15"/>
+        <location file="include/UniTensor.hpp" line="5507" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a32f2956329ca428840408b7744332736" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6162,7 +6191,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5491" column="15" bodyfile="include/UniTensor.hpp" bodystart="5491" bodyend="5495"/>
+        <location file="include/UniTensor.hpp" line="5516" column="15" bodyfile="include/UniTensor.hpp" bodystart="5516" bodyend="5520"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af03325a182bdc478efced2d102181b5d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6184,7 +6213,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5504" column="15" bodyfile="include/UniTensor.hpp" bodystart="5504" bodyend="5507"/>
+        <location file="include/UniTensor.hpp" line="5529" column="15" bodyfile="include/UniTensor.hpp" bodystart="5529" bodyend="5532"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a647f7d7cb96c53243484678ad8625e15" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6208,7 +6237,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5522" column="15" bodyfile="include/UniTensor.hpp" bodystart="5522" bodyend="5526"/>
+        <location file="include/UniTensor.hpp" line="5547" column="15" bodyfile="include/UniTensor.hpp" bodystart="5547" bodyend="5551"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1adced323eadd2324bc6cc2684a39efd2e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6232,7 +6261,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5535" column="15" bodyfile="include/UniTensor.hpp" bodystart="5535" bodyend="5538"/>
+        <location file="include/UniTensor.hpp" line="5560" column="15" bodyfile="include/UniTensor.hpp" bodystart="5560" bodyend="5563"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a814c4bb56fcdd3bf89a080048bbf4a56" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6254,7 +6283,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5546" column="15" bodyfile="include/UniTensor.hpp" bodystart="5546" bodyend="5550"/>
+        <location file="include/UniTensor.hpp" line="5571" column="15" bodyfile="include/UniTensor.hpp" bodystart="5571" bodyend="5575"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8b5fb238746134ded8b8126fcb3d3c7d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6276,7 +6305,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5558" column="15" bodyfile="include/UniTensor.hpp" bodystart="5558" bodyend="5561"/>
+        <location file="include/UniTensor.hpp" line="5583" column="15" bodyfile="include/UniTensor.hpp" bodystart="5583" bodyend="5586"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5f54b53bac411c2696874acd104cd304" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6323,7 +6352,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5572" column="15" bodyfile="include/UniTensor.hpp" bodystart="5572" bodyend="5576"/>
+        <location file="include/UniTensor.hpp" line="5597" column="15" bodyfile="include/UniTensor.hpp" bodystart="5597" bodyend="5601"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa0316aa645994648a1f21c7d1a9c0120" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6372,7 +6401,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5587" column="15" bodyfile="include/UniTensor.hpp" bodystart="5587" bodyend="5591"/>
+        <location file="include/UniTensor.hpp" line="5612" column="15" bodyfile="include/UniTensor.hpp" bodystart="5612" bodyend="5616"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5b2436f07649001672eca25f0d1769f8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6419,7 +6448,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5602" column="15" bodyfile="include/UniTensor.hpp" bodystart="5602" bodyend="5605"/>
+        <location file="include/UniTensor.hpp" line="5627" column="15" bodyfile="include/UniTensor.hpp" bodystart="5627" bodyend="5630"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a9b4837429728ccf3c3e0d50cae7c1eba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6468,7 +6497,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5616" column="15" bodyfile="include/UniTensor.hpp" bodystart="5616" bodyend="5619"/>
+        <location file="include/UniTensor.hpp" line="5641" column="15" bodyfile="include/UniTensor.hpp" bodystart="5641" bodyend="5644"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aafc6a839bed086c5e23bae8baaeee588" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6494,7 +6523,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5629" column="15" bodyfile="include/UniTensor.hpp" bodystart="5629" bodyend="5633"/>
+        <location file="include/UniTensor.hpp" line="5654" column="15" bodyfile="include/UniTensor.hpp" bodystart="5654" bodyend="5658"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a67b2b3961ab052969018a4545565a6d3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6520,7 +6549,7 @@ cytnx_int64 &amp;rowrank)</ref> instead </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5643" column="15" bodyfile="include/UniTensor.hpp" bodystart="5643" bodyend="5646"/>
+        <location file="include/UniTensor.hpp" line="5668" column="15" bodyfile="include/UniTensor.hpp" bodystart="5668" bodyend="5671"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a071142ea1190b278bdec21a91af5de4b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6539,7 +6568,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5656" column="15" bodyfile="include/UniTensor.hpp" bodystart="5656" bodyend="5659"/>
+        <location file="include/UniTensor.hpp" line="5681" column="15" bodyfile="include/UniTensor.hpp" bodystart="5681" bodyend="5684"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a26a40f3cfae8d14b33fcf883ee300abf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6555,7 +6584,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5664" column="16" bodyfile="include/UniTensor.hpp" bodystart="5664" bodyend="5664"/>
+        <location file="include/UniTensor.hpp" line="5689" column="16" bodyfile="include/UniTensor.hpp" bodystart="5689" bodyend="5689"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa6605e1634684f737bf1cc80d9b0d129" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6596,7 +6625,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5681" column="15"/>
+        <location file="include/UniTensor.hpp" line="5706" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a8edcf22c095570948abcc18fa24c2b6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6637,7 +6666,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5698" column="15"/>
+        <location file="include/UniTensor.hpp" line="5723" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aba05da7f762eea1f139e5379a338e9d6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -6670,7 +6699,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5706" column="10" bodyfile="include/UniTensor.hpp" bodystart="5706" bodyend="5708"/>
+        <location file="include/UniTensor.hpp" line="5731" column="10" bodyfile="include/UniTensor.hpp" bodystart="5731" bodyend="5733"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0c5a3ca425fdb2467007c3bf9816dde7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -6697,7 +6726,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5716" column="8" bodyfile="include/UniTensor.hpp" bodystart="5716" bodyend="5718"/>
+        <location file="include/UniTensor.hpp" line="5741" column="8" bodyfile="include/UniTensor.hpp" bodystart="5741" bodyend="5743"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a066c45760deaa7a5c109ddb94827717d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -6728,7 +6757,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5726" column="16" bodyfile="include/UniTensor.hpp" bodystart="5726" bodyend="5731"/>
+        <location file="include/UniTensor.hpp" line="5751" column="16" bodyfile="include/UniTensor.hpp" bodystart="5751" bodyend="5756"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a366ace08b1f9ebf57dd899666d275072" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -6759,7 +6788,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5739" column="10"/>
+        <location file="include/UniTensor.hpp" line="5764" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af28c0cebe2d998c6a48a69b56d135dce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -6790,7 +6819,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5747" column="10"/>
+        <location file="include/UniTensor.hpp" line="5772" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1afae3370b89be2e121a2bafdcde6ca0a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6835,7 +6864,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5777" column="15" bodyfile="include/UniTensor.hpp" bodystart="5777" bodyend="5780"/>
+        <location file="include/UniTensor.hpp" line="5802" column="15" bodyfile="include/UniTensor.hpp" bodystart="5802" bodyend="5805"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a5b70438a966f5c0105d61c7a900722b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -6880,7 +6909,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5790" column="15" bodyfile="include/UniTensor.hpp" bodystart="5790" bodyend="5793"/>
+        <location file="include/UniTensor.hpp" line="5815" column="15" bodyfile="include/UniTensor.hpp" bodystart="5815" bodyend="5818"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a63e4b0a6b7e110e7557f473ac40ad9bd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6927,7 +6956,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5804" column="15" bodyfile="include/UniTensor.hpp" bodystart="5804" bodyend="5808"/>
+        <location file="include/UniTensor.hpp" line="5829" column="15" bodyfile="include/UniTensor.hpp" bodystart="5829" bodyend="5833"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1adb596c97cb65767730bd3823af2fa5d0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -6974,7 +7003,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5819" column="15" bodyfile="include/UniTensor.hpp" bodystart="5819" bodyend="5823"/>
+        <location file="include/UniTensor.hpp" line="5844" column="15" bodyfile="include/UniTensor.hpp" bodystart="5844" bodyend="5848"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ad323800d8b97faa8aad9b980eb6b9c7f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::vector&lt; cytnx_uint64 &gt; &amp;</type>
@@ -7005,7 +7034,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5832" column="23" bodyfile="include/UniTensor.hpp" bodystart="5832" bodyend="5834"/>
+        <location file="include/UniTensor.hpp" line="5857" column="23" bodyfile="include/UniTensor.hpp" bodystart="5857" bodyend="5859"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a118c7e66008dd037063e3e71604ebd74" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; cytnx_uint64 &gt; &amp;</type>
@@ -7036,7 +7065,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5842" column="17" bodyfile="include/UniTensor.hpp" bodystart="5842" bodyend="5844"/>
+        <location file="include/UniTensor.hpp" line="5867" column="17" bodyfile="include/UniTensor.hpp" bodystart="5867" bodyend="5869"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae7525954cafa6cf69b4fc69dcabae4c3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const vec2d&lt; cytnx_uint64 &gt; &amp;</type>
@@ -7054,7 +7083,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5852" column="17" bodyfile="include/UniTensor.hpp" bodystart="5852" bodyend="5852"/>
+        <location file="include/UniTensor.hpp" line="5877" column="17" bodyfile="include/UniTensor.hpp" bodystart="5877" bodyend="5877"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ae300c5f40fe1ec3ec841c91bdf9cb944" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>vec2d&lt; cytnx_uint64 &gt; &amp;</type>
@@ -7068,7 +7097,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5853" column="11" bodyfile="include/UniTensor.hpp" bodystart="5853" bodyend="5853"/>
+        <location file="include/UniTensor.hpp" line="5878" column="11" bodyfile="include/UniTensor.hpp" bodystart="5878" bodyend="5878"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a807fea9904711bc637bba632b679272a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -7125,7 +7154,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5874" column="15" bodyfile="include/UniTensor.hpp" bodystart="5874" bodyend="5877"/>
+        <location file="include/UniTensor.hpp" line="5899" column="15" bodyfile="include/UniTensor.hpp" bodystart="5899" bodyend="5902"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0cad52c38726a58b9cdc3f4a99c6e8e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -7157,7 +7186,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5887" column="7" bodyfile="include/UniTensor.hpp" bodystart="5887" bodyend="5889"/>
+        <location file="include/UniTensor.hpp" line="5912" column="7" bodyfile="include/UniTensor.hpp" bodystart="5912" bodyend="5914"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6ab0cc54674b9af5dd660cffafa70758" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -7214,7 +7243,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6186" column="15"/>
+        <location file="include/UniTensor.hpp" line="6211" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a6a9ad3afce8d654957443d8f105b7cb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref> &amp;</type>
@@ -7273,7 +7302,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6201" column="15"/>
+        <location file="include/UniTensor.hpp" line="6226" column="15"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -7310,7 +7339,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5757" column="22"/>
+        <location file="include/UniTensor.hpp" line="5782" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a66f3a49fe730aa91410e6098457d4aee" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7345,7 +7374,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5767" column="22"/>
+        <location file="include/UniTensor.hpp" line="5792" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a57743b39bcff7040134f3d895f6f18b2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7431,7 +7460,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5905" column="22" bodyfile="include/UniTensor.hpp" bodystart="5905" bodyend="5910"/>
+        <location file="include/UniTensor.hpp" line="5930" column="22" bodyfile="include/UniTensor.hpp" bodystart="5930" bodyend="5935"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af7f8e2a705a160de5d29a173eeaad652" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7469,7 +7498,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5911" column="22" bodyfile="include/UniTensor.hpp" bodystart="5911" bodyend="5916"/>
+        <location file="include/UniTensor.hpp" line="5936" column="22" bodyfile="include/UniTensor.hpp" bodystart="5936" bodyend="5941"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1abff3b7086d6c286c538e2dc5a80b8743" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7567,7 +7596,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5931" column="22" bodyfile="include/UniTensor.hpp" bodystart="5931" bodyend="5939"/>
+        <location file="include/UniTensor.hpp" line="5956" column="22" bodyfile="include/UniTensor.hpp" bodystart="5956" bodyend="5964"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a0c2789953f1923f8554c0736d74b6a74" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7669,7 +7698,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5956" column="22" bodyfile="include/UniTensor.hpp" bodystart="5956" bodyend="5960"/>
+        <location file="include/UniTensor.hpp" line="5981" column="22" bodyfile="include/UniTensor.hpp" bodystart="5981" bodyend="5985"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aeb3c9d506a404fb0f90c14fc4ebc897d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7755,7 +7784,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5974" column="22" bodyfile="include/UniTensor.hpp" bodystart="5974" bodyend="5979"/>
+        <location file="include/UniTensor.hpp" line="5999" column="22" bodyfile="include/UniTensor.hpp" bodystart="5999" bodyend="6004"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1aa85b3647dc8cb6d44e73104aa34c203e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7793,7 +7822,7 @@ BondType::BD_REG) ) to tagged <ref refid="classcytnx_1_1UniTensor" kindref="comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="5980" column="22" bodyfile="include/UniTensor.hpp" bodystart="5980" bodyend="5985"/>
+        <location file="include/UniTensor.hpp" line="6005" column="22" bodyfile="include/UniTensor.hpp" bodystart="6005" bodyend="6010"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a677e6323c48c7231bc088862f736edf4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7857,7 +7886,7 @@ std::string &amp;name) <linebreak/>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6001" column="22" bodyfile="include/UniTensor.hpp" bodystart="6001" bodyend="6004"/>
+        <location file="include/UniTensor.hpp" line="6026" column="22" bodyfile="include/UniTensor.hpp" bodystart="6026" bodyend="6029"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1af0b2983447824ab9ce8960e247085a5b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -7968,7 +7997,7 @@ unsigned int &amp;dtype, const int &amp;device) </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6023" column="22" bodyfile="include/UniTensor.hpp" bodystart="6023" bodyend="6028"/>
+        <location file="include/UniTensor.hpp" line="6048" column="22" bodyfile="include/UniTensor.hpp" bodystart="6048" bodyend="6053"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a86864e3fb3d21e93d8e6d082ae161382" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -8091,7 +8120,7 @@ const bool &amp;endpoint, const unsigned int &amp;dtype, const int &amp;device) 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6049" column="22" bodyfile="include/UniTensor.hpp" bodystart="6049" bodyend="6055"/>
+        <location file="include/UniTensor.hpp" line="6074" column="22" bodyfile="include/UniTensor.hpp" bodystart="6074" bodyend="6080"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1acd9620ae410650194e3cf2c314209d3e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -8214,7 +8243,7 @@ int &amp;device, const unsigned int &amp;seed, const unsigned int &amp;dtype)</r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6076" column="22"/>
+        <location file="include/UniTensor.hpp" line="6101" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1a4c23490cb01b9cc9d387dde9384d0167" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -8337,7 +8366,7 @@ int &amp;device, const unsigned int &amp;seed, const unsigned int &amp;dtype)</r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6100" column="22"/>
+        <location file="include/UniTensor.hpp" line="6125" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1add23fcd2b00660de4685bc222c4a5f76" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -8460,7 +8489,7 @@ int &amp;device, const unsigned int &amp;seed, const unsigned int &amp;dtype)</r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6124" column="22"/>
+        <location file="include/UniTensor.hpp" line="6149" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classcytnx_1_1UniTensor_1ab0098e53bd9646bdbf1da89e73ebb055" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classcytnx_1_1UniTensor_1a2c9e90edc079939c00600ca4e6ab56bb" kindref="member">UniTensor</ref></type>
@@ -8654,7 +8683,7 @@ Generate a <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</re
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/UniTensor.hpp" line="6167" column="22"/>
+        <location file="include/UniTensor.hpp" line="6192" column="22"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -8662,7 +8691,7 @@ Generate a <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</re
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/UniTensor.hpp" line="2773" column="3" bodyfile="include/UniTensor.hpp" bodystart="2773" bodyend="6204"/>
+    <location file="include/UniTensor.hpp" line="2773" column="3" bodyfile="include/UniTensor.hpp" bodystart="2773" bodyend="6229"/>
     <listofallmembers>
       <member refid="classcytnx_1_1UniTensor_1af8db9e12557098f0c424dabfb3a45ac3" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>Add</name></member>
       <member refid="classcytnx_1_1UniTensor_1a45ca59d3ef14450292fdb6bd188157fe" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>Add</name></member>
@@ -8715,6 +8744,7 @@ Generate a <ref refid="classcytnx_1_1UniTensor" kindref="compound">UniTensor</re
       <member refid="classcytnx_1_1UniTensor_1a0c2789953f1923f8554c0736d74b6a74" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>eye</name></member>
       <member refid="classcytnx_1_1UniTensor_1a9963c0399878d23e2a065cde39b7d666" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>fermion_twists</name></member>
       <member refid="classcytnx_1_1UniTensor_1a707bb81afd05ea12616e5632ffa19b09" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>fermion_twists_</name></member>
+      <member refid="classcytnx_1_1UniTensor_1adbe700a9fe2e3558b0e4357cb291a5a6" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>flattened_dimension</name></member>
       <member refid="classcytnx_1_1UniTensor_1a2e2d7f3137bb1cfb26e6a19acbc9563e" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>get</name></member>
       <member refid="classcytnx_1_1UniTensor_1a7d4df6dffeca0fd8eafdb9d766813f84" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>get_block</name></member>
       <member refid="classcytnx_1_1UniTensor_1a2406cf0250175887be132de18b054953" prot="public" virt="non-virtual"><scope>cytnx::UniTensor</scope><name>get_block</name></member>
