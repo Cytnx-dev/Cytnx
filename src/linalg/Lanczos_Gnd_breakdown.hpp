@@ -22,14 +22,25 @@ namespace cytnx {
     // turn that roundoff into a spurious Krylov vector. The factor of 100 matches the one
     // Lanczos_Exp uses.
     //
-    // working_dtype is the real dtype of the Krylov vectors, i.e. the precision in which the
-    // residual is actually computed, not the dtype of the operator.
+    // working_dtype is the precision in which the residual is actually computed; see
+    // lanczos_gnd_working_dtype().
     inline double lanczos_gnd_breakdown_tolerance(unsigned int working_dtype) {
       constexpr double roundoff_factor = 100.0;
       if (working_dtype == Type.Float || working_dtype == Type.ComplexFloat) {
         return roundoff_factor * std::numeric_limits<float>::epsilon();
       }
       return roundoff_factor * std::numeric_limits<double>::epsilon();
+    }
+
+    // Real dtype in which a Lanczos residual H v - alpha v is computed: the less precise of the
+    // Krylov vector v and of the operator's result H v. A Float operator whose matvec promotes to
+    // the Double Krylov vectors works in Double; one that returns Float results works in Float.
+    inline unsigned int lanczos_gnd_working_dtype(unsigned int krylov_dtype,
+                                                  unsigned int matvec_dtype) {
+      const auto is_single = [](unsigned int dtype) {
+        return dtype == Type.Float || dtype == Type.ComplexFloat;
+      };
+      return (is_single(krylov_dtype) || is_single(matvec_dtype)) ? Type.Float : Type.Double;
     }
 
     // Lowest eigenpair of the symmetric tridiagonal Lanczos matrix T_k.

@@ -56,6 +56,10 @@ namespace cytnx {
       // Pin the Krylov vectors to the sign frame with all signflips applied and the vector
       // arithmetic below stay consistent; no-op for bosonic/dense tensors.
       psi_1.apply_();
+      // Tin.norm() is computed in the dtype of Tin, which can be less precise than the Krylov
+      // vectors that Tin / tin_norm produces; normalize once more in the working precision so the
+      // start vector has unit norm to that precision.
+      psi_1 /= double(psi_1.norm());
       if (is_V) {
         psi_s.push_back(psi_1);
       }
@@ -67,8 +71,6 @@ namespace cytnx {
       // The eigenvalue keeps the real dtype of the operator. The Lanczos coefficients of a
       // Hermitian operator are real and are kept on the host in double precision.
       const unsigned int energy_dtype = Type.to_real(Hop->dtype());
-      // Roundoff in the residual is set by the precision of the Krylov vectors themselves.
-      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(Type.to_real(psi_1.dtype()));
       std::vector<double> alpha_vec;
       std::vector<double> beta_vec;
 
@@ -76,6 +78,9 @@ namespace cytnx {
       //-------------------------------------------------
       new_psi = Hop->matvec(psi_1);
       new_psi.apply_();  // resolve pending fermionic signflip; no-op for bosonic/dense
+      // Roundoff in the residual is set by the precision in which it is actually computed.
+      const double breakdown_tol =
+        lanczos_gnd_breakdown_tolerance(lanczos_gnd_working_dtype(psi_1.dtype(), new_psi.dtype()));
       // The result must live in the same space as the input. A diagonal input may be mapped to a
       // dense result (is_diag() is not compared here); the storage form of this first result is
       // the one every later result must have.

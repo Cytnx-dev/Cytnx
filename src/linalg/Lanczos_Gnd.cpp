@@ -39,7 +39,15 @@ namespace cytnx {
       // At most dim linearly independent Krylov vectors exist.
       const cytnx_uint64 dim = Tin.shape()[0];
 
-      Tensor psi_1 = Tin.clone() / tin_norm;
+      // Tin.norm() is computed in the dtype of Tin, which can be less precise than the Krylov
+      // vectors that Tin / tin_norm produces; normalize once more in the working precision so the
+      // start vector has unit norm to that precision.
+      const auto normalized_start = [&Tin, tin_norm]() {
+        Tensor v = Tin.clone() / tin_norm;
+        v /= double(v.norm());
+        return v;
+      };
+      Tensor psi_1 = normalized_start();
 
       Tensor psi_0;
       Tensor new_psi;
@@ -48,8 +56,6 @@ namespace cytnx {
       // The eigenvalue keeps the real dtype of the operator. The Lanczos coefficients of a
       // Hermitian operator are real and are kept on the host in double precision.
       const unsigned int energy_dtype = Type.to_real(Hop->dtype());
-      // Roundoff in the residual is set by the precision of the Krylov vectors themselves.
-      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(Type.to_real(psi_1.dtype()));
       std::vector<double> alpha_vec;
       std::vector<double> beta_vec;
       // reorthogonalized[n] records whether Krylov vector n was reorthogonalized, so that the
@@ -59,6 +65,9 @@ namespace cytnx {
       // i=0
       //-------------------------------------------------
       new_psi = Hop->matvec(psi_1);
+      // Roundoff in the residual is set by the precision in which it is actually computed.
+      const double breakdown_tol =
+        lanczos_gnd_breakdown_tolerance(lanczos_gnd_working_dtype(psi_1.dtype(), new_psi.dtype()));
 
       double alpha = double(linalg::Vectordot(new_psi, psi_1, true).item().real());
       alpha_vec.push_back(alpha);
@@ -166,7 +175,7 @@ namespace cytnx {
 
       if (is_V) {
         // restarted again, and evaluate the vectors on the fly:
-        psi_1 = Tin.clone() / tin_norm;
+        psi_1 = normalized_start();
         Tensor eV = ground.vec[0] * psi_1;
 
         for (std::size_t n = 1; n < ground.vec.size(); n++) {
