@@ -36,7 +36,7 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="Icon_small.png"/></td>
   <td id="projectalign">
-   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev732+g44cc39b4</span>
+   <div id="projectname">Cytnx<span id="projectnumber">&#160;1.1.2.dev740+g1b736d78</span>
    </div>
   </td>
  </tr>
@@ -4783,10 +4783,11 @@ For fermionic UniTensors, the sign structure of the blocks remains unchanged. Th
 <ol type="1">
 <li>the first tensor is the orthomormal matrix \( Q \), a 2-d tensor (matrix)</li>
 <li>the second tensor is the right-upper triangular matrix \( R \), a 2-d tensor (matrix)</li>
-<li>the third tensor is the Householder reflectors \( H \), a 1-d tensor (vector). This tensor will only return when <code class="param">is_tau</code> = <em>true</em>. </li>
+<li>the third tensor is \( \tau \), a 1-d tensor (vector) of length \( \min(m, n) \) with the scalar factors of the Householder reflectors. This tensor will only return when <code class="param">is_tau</code> = <em>true</em>. </li>
 </ol>
 </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The input tensor should be a rank-2 tensor (matrix). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Convention of \( \tau \): Cytnx stores matrices row-major and obtains the factorization from the LQ factorization (LAPACK <code>gelqf</code>) of the transposed layout. For real dtypes \( \tau \) equals the scalars LAPACK <code>geqrf</code> would return for \( M \). For complex dtypes it is their complex conjugate: with \( v_i \) the Householder vectors of <code>geqrf</code>, \( Q = H_1 \cdots H_k \) and \( H_i = I - \overline{\tau_i} v_i v_i^\dagger \). The Householder vectors themselves are not returned. \( \tau \) is only available for CPU tensors; <code class="param">is_tau</code> = <em>true</em> raises an error for a GPU tensor. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a49f6c1a406ac0a3446ea8c9423587dd8" title="Perform QDR decomposition on a rank-2 Tensor.">Qdr(const Tensor &amp;Tin, const bool &amp;is_tau)</a> </dd></dl>
 
 </div>
