@@ -6,7 +6,9 @@
     <briefdescription>
     </briefdescription>
     <detaileddescription>
-<para><programlisting filename="misc_doc/version.log"><codeline><highlight class="normal">v1.0.0</highlight></codeline>
+<para><programlisting filename="misc_doc/version.log"><codeline><highlight class="normal">Historical<sp/>changelog<sp/>up<sp/>to<sp/>v1.0.0.<sp/>Release<sp/>notes<sp/>since<sp/>then<sp/>are<sp/>on<sp/>the<sp/>GitHub<sp/>Releases<sp/>page<sp/>(see<sp/>RELEASING.md).</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">v1.0.0</highlight></codeline>
 <codeline><highlight class="normal">1.<sp/>[Important]<sp/>This<sp/>is<sp/>the<sp/>first<sp/>stable<sp/>release<sp/>of<sp/>the<sp/>project.</highlight></codeline>
 <codeline><highlight class="normal">2.<sp/>[Change]<sp/>Merge<sp/>Contract<sp/>and<sp/>Contracts<sp/>into<sp/>Contract,<sp/>and<sp/>Contract_<sp/>and<sp/>Contracts_<sp/>ito<sp/>Contract_.</highlight></codeline>
 <codeline><highlight class="normal">3.<sp/>[Change]<sp/>Merge<sp/>relabel<sp/>and<sp/>relabels<sp/>into<sp/>relabel,<sp/>and<sp/>relabel_<sp/>and<sp/>relabels_<sp/>into<sp/>relabel_.</highlight></codeline>
