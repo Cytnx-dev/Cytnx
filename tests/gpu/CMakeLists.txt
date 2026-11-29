@@ -11,6 +11,7 @@ add_executable(
   DenseUniTensor_test.cpp
   Accessor_test.cpp
   Tensor_test.cpp
+  Storage_test.cpp
   arange_test.cpp
   utils_test/vec_concatenate.cpp
   utils_test/vec_unique.cpp
@@ -33,19 +34,24 @@ add_executable(
   linalg_test/Directsum_test.cpp
   linalg_test/ExpH_test.cpp
   linalg_test/ExpM_test.cpp
+  linalg_test/IntegerMatmul_test.cpp
   linalg_test/Lanczos_test.cpp
   linalg_test/MaxMin_test.cpp
   linalg_test/Lanczos_Gnd_test.cpp
   linalg_test/Arnoldi_test.cpp
   linalg_test/Arnoldi_Ut_test.cpp
+  linalg_test/Arpack_block_order_test.cpp
   linalg_test/Svd_test.cpp
   linalg_test/GeSvd_test.cpp
+  linalg_test/Qr_test.cpp
   linalg_test/Rsvd_test.cpp
   linalg_test/truncate_test.cpp
+  linalg_test/TruncatedSvdValues_test.cpp
   linalg_test/Trace_test.cpp
   linalg_test/linalg_test.cpp
   linalg_test/sum_test.cpp
   linalg_test/Zero_extent_test.cpp
+  linalg_test/IntegerInputSvd_test.cpp
   algo_test/Hsplit_test.cpp
   algo_test/Hstack_test.cpp
   algo_test/Sort_test.cpp

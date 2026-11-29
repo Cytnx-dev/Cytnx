@@ -4,6 +4,11 @@
 #include "utils_internal_interface.hpp"
 
 namespace cytnx {
+  // Declared in Scalar.hpp for the then-incomplete Storage_base (see there). Forward to the
+  // intrusive_ptr_base hooks.
+  void intrusive_ptr_add_ref(Storage_base *s) { intrusive_ptr_add_ref<Storage_base>(s); }
+  void intrusive_ptr_release(Storage_base *s) { intrusive_ptr_release<Storage_base>(s); }
+
   void Storage_base::Init(const unsigned long long &len_in, const int &device,
                           const bool &init_zero) {}
 
@@ -473,7 +478,9 @@ namespace cytnx {
                     "[ERROR] type mismatch. try to get %s type from raw data of type %s",
                     type_spelling<T>, Type.getname(this->dtype()).c_str());
 #ifdef UNI_GPU
-    cudaDeviceSynchronize();
+    // Device storage is unified memory that the caller dereferences on the host, so wait for
+    // pending kernels first. CPU storage has nothing to wait for.
+    if (this->device() != Device.cpu) cudaDeviceSynchronize();
 #endif
     return static_cast<T *>(this->data());
   }
@@ -562,7 +569,9 @@ namespace cytnx {
                       static_cast<unsigned long long>(this->size()));
 
 #ifdef UNI_GPU
-    cudaDeviceSynchronize();
+    // Device storage is unified memory that the caller dereferences on the host, so wait for
+    // pending kernels first. CPU storage has nothing to wait for.
+    if (this->device() != Device.cpu) cudaDeviceSynchronize();
 #endif
     return static_cast<T *>(this->data())[idx];
   }
@@ -591,7 +600,9 @@ namespace cytnx {
     cytnx_error_msg(this->size() == 0, "[ERROR] Cannot call back on empty stoarge.%s", "\n");
 
 #ifdef UNI_GPU
-    cudaDeviceSynchronize();
+    // Device storage is unified memory that the caller dereferences on the host, so wait for
+    // pending kernels first. CPU storage has nothing to wait for.
+    if (this->device() != Device.cpu) cudaDeviceSynchronize();
 #endif
     return static_cast<T *>(this->data())[this->size() - 1];
   }
