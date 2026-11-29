@@ -32,6 +32,12 @@ namespace cytnx {
       return roundoff_factor * std::numeric_limits<double>::epsilon();
     }
 
+    // Dtype of the Krylov vectors for an input vector of the given floating dtype: Double or
+    // ComplexDouble, whatever the precision of the operator.
+    inline unsigned int lanczos_gnd_vector_dtype(unsigned int dtype) {
+      return Type.is_complex(dtype) ? Type.ComplexDouble : Type.Double;
+    }
+
     // Real dtype in which a Lanczos residual H v - alpha v is computed: the less precise of the
     // Krylov vector v and of the operator's result H v. A Float operator whose matvec promotes to
     // the Double Krylov vectors works in Double; one that returns Float results works in Float.

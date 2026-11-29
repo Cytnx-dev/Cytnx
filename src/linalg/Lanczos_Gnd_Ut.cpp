@@ -45,21 +45,20 @@ namespace cytnx {
       std::vector<UniTensor> psi_s;
       //[require] Tin should be provided!
 
-      // Frobenius norm is sign-flip independent, so it is the correct vector norm for fermionic
-      // tensors too (and equals sqrt(<Tin|Tin>) for bosonic).
-      const double tin_norm = double(Tin.norm());
-      cytnx_error_msg(!(tin_norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
-                      "\n");
-
-      UniTensor psi_1 = Tin / tin_norm;
+      // The Krylov vectors are Double/ComplexDouble. Convert Tin before taking its norm, so the
+      // start vector is normalized in that precision rather than in the dtype of Tin.
+      const unsigned int vector_dtype = lanczos_gnd_vector_dtype(Tin.dtype());
+      UniTensor psi_1 = Tin.dtype() == vector_dtype ? Tin.clone() : Tin.astype(vector_dtype);
       psi_1.contiguous_();
       // Pin the Krylov vectors to the sign frame with all signflips applied and the vector
       // arithmetic below stay consistent; no-op for bosonic/dense tensors.
       psi_1.apply_();
-      // Tin.norm() is computed in the dtype of Tin, which can be less precise than the Krylov
-      // vectors that Tin / tin_norm produces; normalize once more in the working precision so the
-      // start vector has unit norm to that precision.
-      psi_1 /= double(psi_1.norm());
+      // Frobenius norm is sign-flip independent, so it is the correct vector norm for fermionic
+      // tensors too (and equals sqrt(<Tin|Tin>) for bosonic).
+      const double tin_norm = double(psi_1.norm());
+      cytnx_error_msg(!(tin_norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
+                      "\n");
+      psi_1 /= tin_norm;
       if (is_V) {
         psi_s.push_back(psi_1);
       }

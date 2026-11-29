@@ -32,22 +32,20 @@ namespace cytnx {
       out.clear();
       //[require] Tin should be provided!
 
-      const double tin_norm = double(Tin.norm());
-      cytnx_error_msg(!(tin_norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
-                      "\n");
-
       // At most dim linearly independent Krylov vectors exist.
       const cytnx_uint64 dim = Tin.shape()[0];
 
-      // Tin.norm() is computed in the dtype of Tin, which can be less precise than the Krylov
-      // vectors that Tin / tin_norm produces; normalize once more in the working precision so the
-      // start vector has unit norm to that precision.
-      const auto normalized_start = [&Tin, tin_norm]() {
-        Tensor v = Tin.clone() / tin_norm;
-        v /= double(v.norm());
-        return v;
+      // The Krylov vectors are Double/ComplexDouble. Convert Tin before taking its norm, so the
+      // start vector is normalized in that precision rather than in the dtype of Tin.
+      const unsigned int vector_dtype = lanczos_gnd_vector_dtype(Tin.dtype());
+      const auto start_copy = [&Tin, vector_dtype]() {
+        return Tin.dtype() == vector_dtype ? Tin.clone() : Tin.astype(vector_dtype);
       };
-      Tensor psi_1 = normalized_start();
+      Tensor psi_1 = start_copy();
+      const double tin_norm = double(psi_1.norm());
+      cytnx_error_msg(!(tin_norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
+                      "\n");
+      psi_1 /= tin_norm;
 
       Tensor psi_0;
       Tensor new_psi;
@@ -175,7 +173,8 @@ namespace cytnx {
 
       if (is_V) {
         // restarted again, and evaluate the vectors on the fly:
-        psi_1 = normalized_start();
+        psi_1 = start_copy();
+        psi_1 /= tin_norm;
         Tensor eV = ground.vec[0] * psi_1;
 
         for (std::size_t n = 1; n < ground.vec.size(); n++) {
