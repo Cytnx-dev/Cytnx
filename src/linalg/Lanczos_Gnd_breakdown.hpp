@@ -5,6 +5,8 @@
 #include <limits>
 #include <vector>
 
+#include "Generator.hpp"
+#include "Tensor.hpp"
 #include "Type.hpp"
 #include "UniTensor.hpp"
 #include "backend/lapack_wrapper.hpp"
@@ -74,6 +76,16 @@ namespace cytnx {
       out.energy = diag[0];
       if (want_vec) out.vec.assign(z.begin(), z.begin() + k);
       return out;
+    }
+
+    // Lowest eigenvalue of T_k in the form Lanczos_Gnd and Lanczos_Gnd_Ut return it: a rank-0
+    // Tensor of the given dtype on the given device. The element is selected on the host, so the
+    // only device work is the single host-to-device copy.
+    inline Tensor lanczos_energy_tensor(double energy, unsigned int dtype, int device) {
+      Tensor energies = zeros({1}, Type.Double);
+      energies.at<cytnx_double>({0}) = energy;
+      Tensor energy_scalar = energies.astype(dtype)(0);
+      return energy_scalar.to(device);
     }
 
     // Checks that a LinOp::matvec result has the structure of the reference Krylov vector:

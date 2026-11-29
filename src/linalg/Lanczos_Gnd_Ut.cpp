@@ -38,14 +38,6 @@ namespace cytnx {
       }
     }
 
-    // Lowest eigenvalue of T_k as the one-element Tensor Lanczos_Gnd_Ut returns.
-    static Tensor make_energy_tensor(double energy, unsigned int dtype, int device) {
-      Tensor energies = zeros({1}, Type.Double);
-      energies.at<cytnx_double>({0}) = energy;
-      Tensor on_device = energies.astype(dtype).to(device);
-      return on_device(0);
-    }
-
     void _Lanczos_Gnd_general_Ut(std::vector<UniTensor> &out, LinOp *Hop, const UniTensor &Tin,
                                  const bool &is_V, const double &CvgCrit,
                                  const unsigned int &Maxiter, const bool &verbose) {
@@ -113,7 +105,8 @@ namespace cytnx {
       if (dim == 1 || beta <= breakdown_tol * coeff_scale) {
         // The start vector spans an invariant subspace: the Krylov matrix is [alpha_0], with
         // eigenvalue alpha_0 (the Rayleigh quotient) and eigenvector psi_1.
-        out.push_back(UniTensor(make_energy_tensor(alpha, energy_dtype, Tin.device()), false, 0));
+        out.push_back(
+          UniTensor(lanczos_energy_tensor(alpha, energy_dtype, Tin.device()), false, 0));
         if (is_V) out.push_back(psi_1);
         return;
       }
@@ -198,7 +191,7 @@ namespace cytnx {
       // T_k covers the alpha_vec.size() Krylov vectors built so far.
       ground = lanczos_tridiag_ground(alpha_vec, beta_vec, is_V);
       out.push_back(
-        UniTensor(make_energy_tensor(ground.energy, energy_dtype, Tin.device()), false, 0));
+        UniTensor(lanczos_energy_tensor(ground.energy, energy_dtype, Tin.device()), false, 0));
 
       if (is_V) {
         UniTensor eV = ground.vec[0] * psi_s.at(0);
