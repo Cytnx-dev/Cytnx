@@ -286,7 +286,9 @@ namespace cytnx {
         GndResult res = RunGnd(mat, {1.0, 0.0}, Type.Float, GetParam());
         testing::internal::GetCapturedStderr();
         EXPECT_EQ(res.num_outputs, 2);
-        EXPECT_NEAR(res.energy, 1.0 - coupling, 1.0e-9);
+        // The eigenvalue is returned in the operator's real dtype, Float, so compare in float
+        // precision; the second check still separates 1 - 1e-6 from the breakdown value 1.
+        EXPECT_FLOAT_EQ(static_cast<float>(res.energy), static_cast<float>(1.0 - coupling));
         EXPECT_LT(res.energy, 1.0 - 0.5e-6);
         EXPECT_NEAR(Overlap({1.0, -1.0}, res.vec), 1.0, 1.0e-5);
       }
