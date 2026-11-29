@@ -29,6 +29,15 @@ namespace cytnx {
       return Contract(A.Dagger(), B).item();
     }
 
+    // Removes from v its components along the orthonormal vectors in basis (one classical
+    // Gram-Schmidt pass).
+    static void reorthogonalize_krylov(UniTensor &v, const std::vector<const UniTensor *> &basis) {
+      for (const UniTensor *q : basis) {
+        const Scalar overlap = _Dot(*q, v);
+        v -= overlap * (*q);
+      }
+    }
+
     // Lowest eigenvalue of T_k as the one-element Tensor Lanczos_Gnd_Ut returns.
     static Tensor make_energy_tensor(double energy, unsigned int dtype, int device) {
       Tensor energies = zeros({1}, Type.Double);
@@ -66,7 +75,8 @@ namespace cytnx {
       // The eigenvalue keeps the real dtype of the operator. The Lanczos coefficients of a
       // Hermitian operator are real and are kept on the host in double precision.
       const unsigned int energy_dtype = Type.to_real(Hop->dtype());
-      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(energy_dtype);
+      // Roundoff in the residual is set by the precision of the Krylov vectors themselves.
+      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(Type.to_real(psi_1.dtype()));
       std::vector<double> alpha_vec;
       std::vector<double> beta_vec;
 
@@ -94,6 +104,11 @@ namespace cytnx {
       double beta = double(new_psi.norm());
       // Size of the Lanczos coefficients seen so far, the scale a residual norm is compared to.
       double coeff_scale = std::abs(alpha);
+      if (dim > 1 && beta <= breakdown_tol * coeff_scale) {
+        std::vector<const UniTensor *> basis = {&psi_1};
+        reorthogonalize_krylov(new_psi, basis);
+        beta = double(new_psi.norm());
+      }
 
       if (dim == 1 || beta <= breakdown_tol * coeff_scale) {
         // The start vector spans an invariant subspace: the Krylov matrix is [alpha_0], with
@@ -136,10 +151,22 @@ namespace cytnx {
           break;
         }
 
-        // The residual is at roundoff level: the Krylov space is invariant.
+        // A residual at roundoff level may still hide a direction lost to cancellation:
+        // orthogonalize it against the Krylov vectors at hand before accepting it as breakdown.
         if (beta <= breakdown_tol * coeff_scale) {
-          cvg_fin = true;
-          break;
+          std::vector<const UniTensor *> basis;
+          if (is_V) {
+            for (const UniTensor &q : psi_s) basis.push_back(&q);
+          } else {
+            basis = {&psi_1, &psi_0};
+          }
+          reorthogonalize_krylov(new_psi, basis);
+          beta = double(new_psi.norm());
+          // The residual is at roundoff level: the Krylov space is invariant.
+          if (beta <= breakdown_tol * coeff_scale) {
+            cvg_fin = true;
+            break;
+          }
         }
         beta_vec.push_back(beta);
 

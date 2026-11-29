@@ -17,9 +17,12 @@ namespace cytnx {
     // the Krylov space is then an invariant subspace of the operator, and dividing by beta_i would
     // turn that roundoff into a spurious Krylov vector. The factor of 100 matches the one
     // Lanczos_Exp uses.
-    inline double lanczos_gnd_breakdown_tolerance(unsigned int dtype) {
+    //
+    // working_dtype is the real dtype of the Krylov vectors, i.e. the precision in which the
+    // residual is actually computed, not the dtype of the operator.
+    inline double lanczos_gnd_breakdown_tolerance(unsigned int working_dtype) {
       constexpr double roundoff_factor = 100.0;
-      if (dtype == Type.Float || dtype == Type.ComplexFloat) {
+      if (working_dtype == Type.Float || working_dtype == Type.ComplexFloat) {
         return roundoff_factor * std::numeric_limits<float>::epsilon();
       }
       return roundoff_factor * std::numeric_limits<double>::epsilon();

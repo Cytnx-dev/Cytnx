@@ -272,6 +272,32 @@ namespace cytnx {
         EXPECT_EQ(above_floor.find("CvgCrit"), std::string::npos) << above_floor;
       }
 
+      class LanczosGndFloatBreakdown : public ::testing::TestWithParam<VecKind> {};
+
+      // H = [[1, 1e-6], [1e-6, 1]] in Float, started from (1, 0). The first residual has norm
+      // 1e-6, below 100 times the float epsilon but far above roundoff of the Double Krylov
+      // vectors. It is a genuine direction, so the iteration must continue to the ground energy
+      // 1 - 1e-6 instead of stopping at the Rayleigh quotient 1.
+      TEST_P(LanczosGndFloatBreakdown, SmallCouplingIsNotBreakdown) {
+        const Matrix mat = {{1.0, 1.0e-6}, {1.0e-6, 1.0}};
+        // The coupling the Float operator actually stores.
+        const double coupling = static_cast<double>(static_cast<float>(1.0e-6));
+        testing::internal::CaptureStderr();  // the CvgCrit floor warning
+        GndResult res = RunGnd(mat, {1.0, 0.0}, Type.Float, GetParam());
+        testing::internal::GetCapturedStderr();
+        EXPECT_EQ(res.num_outputs, 2);
+        EXPECT_NEAR(res.energy, 1.0 - coupling, 1.0e-9);
+        EXPECT_LT(res.energy, 1.0 - 0.5e-6);
+        EXPECT_NEAR(Overlap({1.0, -1.0}, res.vec), 1.0, 1.0e-5);
+      }
+
+      INSTANTIATE_TEST_SUITE_P(AllPaths, LanczosGndFloatBreakdown,
+                               ::testing::Values(VecKind::kTensor, VecKind::kUniTensor),
+                               [](const ::testing::TestParamInfo<VecKind>& info) {
+                                 return std::string(info.param == VecKind::kTensor ? "Tensor"
+                                                                                   : "UniTensor");
+                               });
+
       INSTANTIATE_TEST_SUITE_P(
         AllPaths, LanczosGndBreakdown,
         ::testing::Combine(::testing::Values(VecKind::kTensor, VecKind::kUniTensor),
