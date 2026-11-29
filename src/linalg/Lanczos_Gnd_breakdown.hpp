@@ -1,7 +1,12 @@
 #pragma once
+#include <cstddef>
+#include <cstdint>
 #include <limits>
+#include <vector>
 
 #include "Type.hpp"
+#include "backend/lapack_wrapper.hpp"
+#include "cytnx_error.hpp"
 
 namespace cytnx {
   namespace linalg {
@@ -17,6 +22,53 @@ namespace cytnx {
         return roundoff_factor * std::numeric_limits<float>::epsilon();
       }
       return roundoff_factor * std::numeric_limits<double>::epsilon();
+    }
+
+    // Lowest eigenpair of the symmetric tridiagonal Lanczos matrix T_k.
+    struct LanczosTridiagGround {
+      double energy = 0.0;
+      // Components of the lowest eigenvector of T_k in the Krylov basis; empty unless requested.
+      std::vector<double> vec;
+    };
+
+    // Solves the projected eigenproblem of T_k = tridiag(beta, alpha, beta) on the host with
+    // LAPACKE_dstev. alpha holds the k diagonal entries and beta at least k - 1 off-diagonal
+    // entries (only the first k - 1 are used). Keeping T_k on the host avoids allocating device
+    // tensors for k numbers and the device synchronization a device-to-host read implies.
+    inline LanczosTridiagGround lanczos_tridiag_ground(const std::vector<double> &alpha,
+                                                       const std::vector<double> &beta,
+                                                       bool want_vec) {
+      const std::int64_t k = std::ssize(alpha);
+      cytnx_error_msg(k < 1, "[ERROR][Lanczos] the Krylov matrix is empty.%s", "\n");
+      cytnx_error_msg(std::ssize(beta) < k - 1,
+                      "[ERROR][Lanczos] the Krylov matrix needs %lld off-diagonal entries but "
+                      "%lld are given.\n",
+                      static_cast<long long>(k - 1), static_cast<long long>(std::ssize(beta)));
+
+      // LAPACK overwrites both arrays, so work on copies.
+      std::vector<double> diag(alpha);
+      std::vector<double> sub_diag(beta.begin(), beta.begin() + (k - 1));
+      // dstev never reads E when N = 1, but give it a valid pointer anyway.
+      if (sub_diag.empty()) sub_diag.push_back(0.0);
+      std::vector<double> z;
+      lapack_int ldz = 1;
+      if (want_vec) {
+        z.resize(static_cast<std::size_t>(k * k));
+        ldz = static_cast<lapack_int>(k);
+      } else {
+        z.resize(1);
+      }
+      const lapack_int info =
+        LAPACKE_dstev(LAPACK_COL_MAJOR, want_vec ? 'V' : 'N', static_cast<lapack_int>(k),
+                      diag.data(), sub_diag.data(), z.data(), ldz);
+      cytnx_error_msg(info != 0, "Error in Lapack function 'dstev': Lapack INFO = %d\n", info);
+
+      LanczosTridiagGround out;
+      // dstev returns the eigenvalues in ascending order; in column-major storage the first
+      // eigenvector is the first k entries of z.
+      out.energy = diag[0];
+      if (want_vec) out.vec.assign(z.begin(), z.begin() + k);
+      return out;
     }
 
   }  // namespace linalg

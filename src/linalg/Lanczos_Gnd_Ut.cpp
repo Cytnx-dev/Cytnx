@@ -43,6 +43,14 @@ namespace cytnx {
       return count;
     }
 
+    // Lowest eigenvalue of T_k as the one-element Tensor Lanczos_Gnd_Ut returns.
+    static Tensor make_energy_tensor(double energy, unsigned int dtype, int device) {
+      Tensor energies = zeros({1}, Type.Double);
+      energies.at<cytnx_double>({0}) = energy;
+      Tensor on_device = energies.astype(dtype).to(device);
+      return on_device(0);
+    }
+
     void _Lanczos_Gnd_general_Ut(std::vector<UniTensor> &out, LinOp *Hop, const UniTensor &Tin,
                                  const bool &is_V, const double &CvgCrit,
                                  const unsigned int &Maxiter, const bool &verbose) {
@@ -52,11 +60,11 @@ namespace cytnx {
 
       // Frobenius norm is sign-flip independent, so it is the correct vector norm for fermionic
       // tensors too (and equals sqrt(<Tin|Tin>) for bosonic).
-      double Norm = double(Tin.norm());
-      cytnx_error_msg(!(Norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
+      const double tin_norm = double(Tin.norm());
+      cytnx_error_msg(!(tin_norm > 0), "[ERROR][Lanczos] the initial vector Tin must be nonzero.%s",
                       "\n");
 
-      UniTensor psi_1 = Tin / Norm;
+      UniTensor psi_1 = Tin / tin_norm;
       psi_1.contiguous_();
       // Pin the Krylov vectors to the sign frame with all signflips applied and the vector
       // arithmetic below stay consistent; no-op for bosonic/dense tensors.
@@ -65,19 +73,16 @@ namespace cytnx {
         psi_s.push_back(psi_1);
       }
 
-      UniTensor psi_0;  // = cytnx::zeros({psi_1.shape()[0]},psi_1.dtype(),Tin.device());
+      UniTensor psi_0;
       UniTensor new_psi;
       bool cvg_fin = false;
 
-      // declare variables, A,B should be real if LinOp is hermitian!
-      const unsigned int coeff_dtype = Type.to_real(Hop->dtype());
-      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(coeff_dtype);
-      Tensor As = zeros({1}, coeff_dtype, Tin.device());
-      Tensor Bs = As.clone();
-      Scalar E;
-
-      // temporary:
-      std::vector<Tensor> tmpEsVs;
+      // The eigenvalue keeps the real dtype of the operator. The Lanczos coefficients of a
+      // Hermitian operator are real and are kept on the host in double precision.
+      const unsigned int energy_dtype = Type.to_real(Hop->dtype());
+      const double breakdown_tol = lanczos_gnd_breakdown_tolerance(energy_dtype);
+      std::vector<double> alpha_vec;
+      std::vector<double> beta_vec;
 
       // i=0
       //-------------------------------------------------
@@ -101,74 +106,79 @@ namespace cytnx {
       // a later matvec result represents more elements.
       cytnx_uint64 dim = std::max(represented_elements(psi_1), represented_elements(new_psi));
 
-      auto alpha = _Dot(new_psi, psi_1).real();
-      As(0) = alpha;
+      double alpha = double(_Dot(new_psi, psi_1).real());
+      alpha_vec.push_back(alpha);
       new_psi -= alpha * psi_1;
+
       double beta = double(new_psi.norm());
-      Bs(0) = beta;
       // Size of the Lanczos coefficients seen so far, the scale a residual norm is compared to.
-      double coeff_scale = std::abs(double(alpha));
+      double coeff_scale = std::abs(alpha);
 
       if (dim == 1 || beta <= breakdown_tol * coeff_scale) {
-        // The initial vector spans an invariant subspace: the Krylov matrix is [As(0)], with
-        // eigenvalue As(0) and eigenvector (1).
-        cvg_fin = true;
-        tmpEsVs = {As.clone(), ones({1, 1}, coeff_dtype, Tin.device())};
-      } else {
+        // The start vector spans an invariant subspace: the Krylov matrix is [alpha_0], with
+        // eigenvalue alpha_0 (the Rayleigh quotient) and eigenvector psi_1.
+        out.push_back(UniTensor(make_energy_tensor(alpha, energy_dtype, Tin.device()), false, 0));
+        if (is_V) out.push_back(psi_1);
+        return;
+      }
+
+      beta_vec.push_back(beta);
+      psi_0 = psi_1;
+      psi_1 = new_psi / beta;
+      if (is_V) {
+        psi_s.push_back(psi_1);
+      }
+      double E = alpha;
+      LanczosTridiagGround ground;
+      ground.energy = alpha;
+
+      ///---------------------------
+
+      // iteration LZ:
+      for (unsigned int i = 1; i < Maxiter; i++) {
+        new_psi = Hop->matvec(psi_1);
+        new_psi.apply_();  // resolve pending fermionic signflip; no-op for bosonic/dense
+        dim = std::max(dim, represented_elements(new_psi));
+        alpha = double(_Dot(new_psi, psi_1).real());
+        alpha_vec.push_back(alpha);
+        new_psi -= (alpha * psi_1 + beta * psi_0);
+
+        // diagonalize:
+        ground = lanczos_tridiag_ground(alpha_vec, beta_vec, false);
+
+        coeff_scale = std::max(coeff_scale, std::abs(alpha) + beta);
+        beta = double(new_psi.norm());
+
+        // The Krylov space has become the whole vector space.
+        if (i + 1 >= dim) {
+          cvg_fin = true;
+          break;
+        }
+
+        // The residual is at roundoff level: the Krylov space is invariant.
+        if (beta <= breakdown_tol * coeff_scale) {
+          cvg_fin = true;
+          break;
+        }
+        beta_vec.push_back(beta);
+
         psi_0 = psi_1;
-        new_psi /= beta;
-        psi_1 = new_psi;
+        psi_1 = new_psi / beta;
         if (is_V) {
           psi_s.push_back(psi_1);
         }
-        E = alpha;
-        Scalar Ediff;
+        const double Ediff = std::abs(E - ground.energy);
+        if (verbose) {
+          printf("iter[%d] Enr: %11.14f, diff from last iter: %11.14f\n", i, E, Ediff);
+        }
 
-        ///---------------------------
+        if (Ediff < CvgCrit) {
+          cvg_fin = true;
+          break;
+        }
+        E = ground.energy;
 
-        // iteration LZ:
-        for (unsigned int i = 1; i < Maxiter; i++) {
-          new_psi = Hop->matvec(psi_1);
-          new_psi.apply_();  // resolve pending fermionic signflip; no-op for bosonic/dense
-          dim = std::max(dim, represented_elements(new_psi));
-          alpha = _Dot(new_psi, psi_1).real();
-          As.append(alpha);
-          new_psi -= (alpha * psi_1 + beta * psi_0);
-
-          // diagonalize:
-          tmpEsVs = linalg::Tridiag(As, Bs, true, true);
-
-          coeff_scale = std::max(coeff_scale, std::abs(double(alpha)) + beta);
-          beta = double(new_psi.norm());
-          Bs.append(beta);
-
-          // Stop when the residual is at roundoff level (the Krylov space is invariant) or when
-          // the Krylov space has become the whole vector space.
-          if (beta <= breakdown_tol * coeff_scale || i + 1 >= dim) {
-            cvg_fin = true;
-            break;
-          }
-
-          psi_0 = psi_1;
-          psi_1 = new_psi / beta;
-          if (is_V) {
-            psi_s.push_back(psi_1);
-          }
-          Ediff = abs(E - tmpEsVs[0].storage().at(0));
-          if (verbose) {
-            printf("iter[%d] Enr: %11.14f, diff from last iter: %11.14f\n", i, double(E),
-                   double(Ediff));
-          }
-
-          // chkf = true;
-          if (Ediff < CvgCrit) {
-            cvg_fin = true;
-            break;
-          }
-          E = tmpEsVs[0].storage().at(0);
-
-        }  // iteration
-      }
+      }  // iteration
 
       if (cvg_fin == false && verbose) {
         cytnx_warning_msg(true,
@@ -176,18 +186,17 @@ namespace cytnx {
                           " this is intended %s",
                           "\n");
       }
-      out.push_back(UniTensor(tmpEsVs[0](0), false, 0));
+
+      // T_k covers the alpha_vec.size() Krylov vectors built so far.
+      ground = lanczos_tridiag_ground(alpha_vec, beta_vec, is_V);
+      out.push_back(
+        UniTensor(make_energy_tensor(ground.energy, energy_dtype, Tin.device()), false, 0));
 
       if (is_V) {
-        UniTensor eV;
-        Storage kryVg = tmpEsVs[1](0).storage();
-        tmpEsVs.pop_back();
-
-        eV = kryVg.at(0) * psi_s.at(0);
-        for (unsigned int n = 1; n < tmpEsVs[0].shape()[0]; n++) {
-          eV += kryVg.at(n) * psi_s.at(n);
+        UniTensor eV = ground.vec[0] * psi_s.at(0);
+        for (std::size_t n = 1; n < ground.vec.size(); n++) {
+          eV += ground.vec[n] * psi_s.at(n);
         }
-
         out.push_back(eV);
       }
     }
