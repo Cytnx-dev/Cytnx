@@ -3,6 +3,7 @@ add_executable(
   benchmarks_main.cpp
   Tensor_bm.cpp
   Storage_bm.cpp
+  Tensor_transpose_bm.cpp
   UniTensor_bm.cpp
   cublas_handle_bm.cpp
   cutensor_handle_bm.cpp
@@ -21,6 +22,7 @@ add_executable(
   linalg/Mul_noncontig_bm.cpp
   linalg/Vectordot_bm.cpp
   linalg/Lanczos_bm.cpp
+  linalg/Krylov_dtype_bm.cpp
   linalg/linalg_basic_bm.cpp
   linalg/QR_bm.cpp
 
