@@ -1,5 +1,5 @@
-#include <stdlib.h>
 #include <stdio.h>
+#include <memory>
 #include <unordered_map>
 #include <vector>
 #include <cassert>
@@ -17,23 +17,64 @@ namespace cytnx {
 #ifdef UNI_GPU
   #ifdef UNI_CUQUANTUM
 
-    #define HANDLE_ERROR(x)                                                           \
-      {                                                                               \
-        const auto err = x;                                                           \
-        if (err != CUTENSORNET_STATUS_SUCCESS) {                                      \
-          printf("Error: %s in line %d\n", cutensornetGetErrorString(err), __LINE__); \
-          fflush(stdout);                                                             \
-        }                                                                             \
+    // A failed cuTensorNet or CUDA call raises cytnx::error; the cutensornet object that made the
+    // call releases what it holds while the exception unwinds.
+    #define HANDLE_ERROR(x)                                                                     \
+      {                                                                                         \
+        const auto err = x;                                                                     \
+        cytnx_error_msg(err != CUTENSORNET_STATUS_SUCCESS, "[ERROR][cutensornet] %s: %s\n", #x, \
+                        cutensornetGetErrorString(err));                                        \
       };
 
-    #define HANDLE_CUDA_ERROR(x)                                                    \
-      {                                                                             \
-        const auto err = x;                                                         \
-        if (err != cudaSuccess) {                                                   \
-          printf("CUDA Error: %s in line %d\n", cudaGetErrorString(err), __LINE__); \
-          fflush(stdout);                                                           \
-        }                                                                           \
+    #define HANDLE_CUDA_ERROR(x)                                                               \
+      {                                                                                        \
+        const auto err = x;                                                                    \
+        cytnx_error_msg(err != cudaSuccess, "[ERROR][cutensornet] CUDA error in %s: %s\n", #x, \
+                        cudaGetErrorString(err));                                              \
       };
+
+    // For the destructor, which must not throw: report and keep releasing the rest.
+    #define WARN_ON_ERROR(x)                                                                    \
+      {                                                                                         \
+        const auto err = x;                                                                     \
+        cytnx_warning_msg(err != CUTENSORNET_STATUS_SUCCESS, "[WARNING][cutensornet] %s: %s\n", \
+                          #x, cutensornetGetErrorString(err));                                  \
+      };
+
+    #define WARN_ON_CUDA_ERROR(x)                                                                  \
+      {                                                                                            \
+        const auto err = x;                                                                        \
+        cytnx_warning_msg(err != cudaSuccess, "[WARNING][cutensornet] CUDA error in %s: %s\n", #x, \
+                          cudaGetErrorString(err));                                                \
+      };
+
+  namespace {
+    // Owns one cuTensorNet handle that lives within a single function and destroys it on every
+    // exit path. Destruction cannot throw, so a failed destroy is only reported.
+    template <typename Handle, cutensornetStatus_t (*Destroy)(Handle)>
+    class ScopedHandle {
+     public:
+      ScopedHandle() = default;
+      ScopedHandle(const ScopedHandle &) = delete;
+      ScopedHandle &operator=(const ScopedHandle &) = delete;
+      ~ScopedHandle() {
+        if (handle_ != nullptr) WARN_ON_ERROR(Destroy(handle_));
+      }
+
+      // Address for the cutensornetCreate* call that fills the handle.
+      Handle *put() { return &handle_; }
+      Handle get() const { return handle_; }
+
+     private:
+      Handle handle_ = nullptr;
+    };
+
+    using ScopedOptimizerConfig = ScopedHandle<cutensornetContractionOptimizerConfig_t,
+                                               cutensornetDestroyContractionOptimizerConfig>;
+    using ScopedAutotunePreference = ScopedHandle<cutensornetContractionAutotunePreference_t,
+                                                  cutensornetDestroyContractionAutotunePreference>;
+    using ScopedSliceGroup = ScopedHandle<cutensornetSliceGroup_t, cutensornetDestroySliceGroup>;
+  }  // namespace
 
   struct GPUTimer {
     GPUTimer(cudaStream_t stream) : stream_(stream) {
@@ -61,52 +102,20 @@ namespace cytnx {
     cudaStream_t stream_;
   };
 
-  cutensornet::cutensornet() {
-    // type_mapper = std::vector<cudaDataType_t>(11);
-    // for(int i = 0; i<11; i++)
-    //   type_mapper[i] = CUDA_C_64F;
-    // type_mapper[Type.ComplexDouble] = CUDA_C_64F;
-    // type_mapper[Type.ComplexFloat] = CUDA_C_32F;
-    // type_mapper[Type.Double] = CUDA_R_64F;
-    // type_mapper[Type.Float] = CUDA_R_32F;
-    // extentsIn = std::vector<int64_t *>();
-    // stridesIn = std::vector<int64_t *>();
-    // tns = std::vector<UniTensor>();
-    // rawDataIn_d = std::vector<void *>();
-    // extentR = std::vector<int64_t>();
-    // tmp_modes = std::vector<std::vector<int32_t>>();
-    // tmp_extents = std::vector<std::vector<int64_t>>();
-    // lblmap = std::map<std::string, int32_t>();
-    // modesIn =  std::vector<int32_t *>();
-    // numModesIn = std::vector<int32_t>();
-    // modesR = std::vector<int32_t>();
-    verbose = false;
-  };
+  cutensornet::cutensornet() { verbose = false; };
 
-  // cutensornet::~cutensornet() {
-  //   // type_mapper = std::vector<cudaDataType_t>(11);
-  //   // for(int i = 0; i<11; i++)
-  //   //   type_mapper[i] = CUDA_C_64F;
-  //   // type_mapper[Type.ComplexDouble] = CUDA_C_64F;
-  //   // type_mapper[Type.ComplexFloat] = CUDA_C_32F;
-  //   // type_mapper[Type.Double] = CUDA_R_64F;
-  //   // type_mapper[Type.Float] = CUDA_R_32F;
-  //   extentsIn.clear();
-  //   stridesIn.clear();
-  //   rawDataIn_d.clear();
-  //   extentR.clear();
-  //   numModesIn.clear();
-  //   modesR.clear();
-  //   tns.clear();
-  //   modesIn.clear();
-  //   // // for (std::size_t i = 0; i < tmp_modes.size(); i++) {
-  //   //   tmp_modes[i].clear();
-  //   //   tmp_extents[i].clear();
-  //   // }
-  //   tmp_modes.clear();
-  //   lblmap.clear();
-  //   tmp_extents.clear();
-  // };
+  // Everything is released in reverse order of creation; the handle goes after all objects that
+  // were created through it.
+  cutensornet::~cutensornet() {
+    if (plan != nullptr) WARN_ON_ERROR(cutensornetDestroyContractionPlan(plan));
+    if (workDesc != nullptr) WARN_ON_ERROR(cutensornetDestroyWorkspaceDescriptor(workDesc));
+    if (work != nullptr) WARN_ON_CUDA_ERROR(cudaFree(work));
+    if (ownsOptimizerInfo && optimizerInfo != nullptr)
+      WARN_ON_ERROR(cutensornetDestroyContractionOptimizerInfo(optimizerInfo));
+    if (descNet != nullptr) WARN_ON_ERROR(cutensornetDestroyNetworkDescriptor(descNet));
+    if (handle != nullptr) WARN_ON_ERROR(cutensornetDestroy(handle));
+    if (stream != nullptr) WARN_ON_CUDA_ERROR(cudaStreamDestroy(stream));
+  }
 
   void cutensornet::parseLabels(std::vector<int64_t> &res_label,
                                 std::vector<std::vector<int64_t>> &labels) {
@@ -182,21 +191,25 @@ namespace cytnx {
 
   void cutensornet::setContractionPath(std::vector<std::pair<int64_t, int64_t>> einsum_path) {
     // cutensornetContractionOptimizerConfigAttributes_t attr
+    // Not a std::vector: cutensornetNodePair_t is an unnamed struct, and nvcc 12.9 aborts with an
+    // internal error when it instantiates the element destructor call of the vector.
+    auto pairs = std::make_unique<cutensornetNodePair_t[]>(einsum_path.size());
+    for (std::size_t i = 0; i < einsum_path.size(); i++) {
+      pairs[i].first = einsum_path[i].first;
+      pairs[i].second = einsum_path[i].second;
+    }
     cutensornetContractionPath_t path;
     path.numContractions = einsum_path.size();
-    path.data = (cutensornetNodePair_t *)malloc(einsum_path.size() * sizeof(cutensornetNodePair_t));
-    for (int i = 0; i < einsum_path.size(); i++) {
-      path.data[i].first = einsum_path[i].first;
-      path.data[i].second = einsum_path[i].second;
-    }
+    path.data = pairs.get();
     HANDLE_ERROR(cutensornetContractionOptimizerInfoSetAttribute(
       handle, optimizerInfo, CUTENSORNET_CONTRACTION_OPTIMIZER_INFO_PATH, &path, sizeof(path)));
   }
 
   std::vector<std::pair<int64_t, int64_t>> cutensornet::getContractionPath() {
+    auto pairs = std::make_unique<cutensornetNodePair_t[]>(numInputs);
     cutensornetContractionPath_t path;
     path.numContractions = 0;
-    path.data = (cutensornetNodePair_t *)malloc(numInputs * sizeof(cutensornetNodePair_t));
+    path.data = pairs.get();
 
     HANDLE_ERROR(cutensornetContractionOptimizerInfoGetAttribute(
       handle, optimizerInfo, CUTENSORNET_CONTRACTION_OPTIMIZER_INFO_PATH, &path, sizeof(path)));
@@ -240,7 +253,7 @@ namespace cytnx {
     }
   }
 
-  void cutensornet::createStream() { cudaStreamCreate(&stream); }
+  void cutensornet::createStream() { HANDLE_CUDA_ERROR(cudaStreamCreate(&stream)); }
 
   void cutensornet::createHandle() { HANDLE_ERROR(cutensornetCreate(&handle)); }
 
@@ -248,7 +261,7 @@ namespace cytnx {
   // &res_label,
   //                               std::vector<std::vector<std::string>> &labels,
   //                               std::vector<UniTensor> &uts) {
-  cutensornetNetworkDescriptor_t cutensornet::createNetworkDescriptor(unsigned int dtype) {
+  void cutensornet::createNetworkDescriptor(unsigned int dtype) {
     if (verbose) {
       std::cout << "Cutensornet number of input tensors =  " << numInputs << std::endl;
       for (int i = 0; i < numInputs; i++) {
@@ -300,7 +313,6 @@ namespace cytnx {
       /*stridesOut = */ nullptr, (const int32_t *)modesR.data(), typeData, typeCompute, &descNet));
     if (verbose)
       printf("Initialized the cuTensorNet library and created a tensor network descriptor\n");
-    return descNet;
   }
 
   void cutensornet::getWorkspacelimit() {
@@ -309,32 +321,33 @@ namespace cytnx {
     if (verbose) printf("Workspace limit = %lu\n", workspaceLimit);
   }
 
-  cutensornetContractionOptimizerInfo_t cutensornet::findOptimalOrder() {
-    HANDLE_ERROR(cutensornetCreateContractionOptimizerConfig(handle, &optimizerConfig));
+  void cutensornet::findOptimalOrder() {
+    ScopedOptimizerConfig optimizerConfig;
+    HANDLE_ERROR(cutensornetCreateContractionOptimizerConfig(handle, optimizerConfig.put()));
 
     HANDLE_ERROR(cutensornetContractionOptimizerConfigSetAttribute(
-      handle, optimizerConfig, CUTENSORNET_CONTRACTION_OPTIMIZER_CONFIG_HYPER_NUM_SAMPLES,
+      handle, optimizerConfig.get(), CUTENSORNET_CONTRACTION_OPTIMIZER_CONFIG_HYPER_NUM_SAMPLES,
       &num_hypersamples,
       sizeof(num_hypersamples)));  // OptimizerConfig means the pathfinder's config.
 
-    HANDLE_ERROR(cutensornetCreateContractionOptimizerInfo(
-      handle, descNet,
-      &optimizerInfo));  // OptimizerInfo means the info of optimized path and slices.
+    createOptimizerInfo();
 
-    HANDLE_ERROR(cutensornetContractionOptimize(handle, descNet, optimizerConfig, workspaceLimit,
-                                                optimizerInfo));
+    HANDLE_ERROR(cutensornetContractionOptimize(handle, descNet, optimizerConfig.get(),
+                                                workspaceLimit, optimizerInfo));
 
     if (verbose) printf("Found an optimized contraction path using cuTensorNet optimizer\n");
-
-    HANDLE_ERROR(cutensornetDestroyContractionOptimizerConfig(optimizerConfig));
-    return optimizerInfo;
   }
 
-  cutensornetContractionOptimizerInfo_t cutensornet::createOptimizerInfo() {
+  void cutensornet::createOptimizerInfo() {
     HANDLE_ERROR(cutensornetCreateContractionOptimizerInfo(
       handle, descNet,
       &optimizerInfo));  // OptimizerInfo means the info of optimized path and slices.
-    return optimizerInfo;
+    ownsOptimizerInfo = true;
+  }
+
+  void cutensornet::useOptimizerInfoOf(const cutensornet &owner) {
+    optimizerInfo = owner.optimizerInfo;
+    ownsOptimizerInfo = false;
   }
 
   void cutensornet::createWorkspaceDescriptor() {
@@ -351,33 +364,21 @@ namespace cytnx {
     if (verbose) printf("Allocated and set up the GPU workspace\n");
   }
 
-  void cutensornet::setNetworkDescriptor(cutensornetNetworkDescriptor_t in) { this->descNet = in; }
-
-  void cutensornet::setOptimizerInfo(cutensornetContractionOptimizerInfo_t in) {
-    this->optimizerInfo = in;
-  }
-
-  // void cutensornet::createContractor(){
-  //   HANDLE_ERROR(cutensornetCreateContractionOptimizerInfo(
-  //     handle, descNet,
-  //     &optimizerInfo));  // OptimizerInfo means the info of optimized path and slices.
-  // }
-
   void cutensornet::initializePlan() {
     HANDLE_ERROR(cutensornetCreateContractionPlan(handle, descNet, optimizerInfo, workDesc, &plan));
   }
 
   void cutensornet::autotune() {
-    HANDLE_ERROR(cutensornetCreateContractionAutotunePreference(handle, &autotunePref));
+    ScopedAutotunePreference autotunePref;
+    HANDLE_ERROR(cutensornetCreateContractionAutotunePreference(handle, autotunePref.put()));
     HANDLE_ERROR(cutensornetContractionAutotunePreferenceSetAttribute(
-      handle, autotunePref, CUTENSORNET_CONTRACTION_AUTOTUNE_MAX_ITERATIONS,
+      handle, autotunePref.get(), CUTENSORNET_CONTRACTION_AUTOTUNE_MAX_ITERATIONS,
       &numAutotuningIterations, sizeof(numAutotuningIterations)));
 
     // Modify the plan again to find the best pair-wise contractions
     HANDLE_ERROR(cutensornetContractionAutotune(handle, plan, rawDataIn_d.data(), R_d, workDesc,
-                                                autotunePref, stream));
+                                                autotunePref.get(), stream));
 
-    HANDLE_ERROR(cutensornetDestroyContractionAutotunePreference(autotunePref));
     if (verbose)
       printf("Created a contraction plan for cuTensorNet and optionally auto-tuned it\n");
   }
@@ -386,7 +387,8 @@ namespace cytnx {
     HANDLE_ERROR(cutensornetContractionOptimizerInfoGetAttribute(
       handle, optimizerInfo, CUTENSORNET_CONTRACTION_OPTIMIZER_INFO_NUM_SLICES, &numSlices,
       sizeof(numSlices)));
-    HANDLE_ERROR(cutensornetCreateSliceGroupFromIDRange(handle, 0, numSlices, 1, &sliceGroup));
+    ScopedSliceGroup sliceGroup;
+    HANDLE_ERROR(cutensornetCreateSliceGroupFromIDRange(handle, 0, numSlices, 1, sliceGroup.put()));
 
     HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     GPUTimer timer{stream};
@@ -403,8 +405,8 @@ namespace cytnx {
     // HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     HANDLE_ERROR(cutensornetContractSlices(
       handle, plan, rawDataIn_d.data(), R_d, accumulateOutput, workDesc,
-      sliceGroup,  // alternatively, nullptr can also be used to contract over all
-                   // slices instead of specifying a sliceGroup object
+      sliceGroup.get(),  // alternatively, nullptr can also be used to contract over all
+                         // slices instead of specifying a sliceGroup object
       stream));
     HANDLE_CUDA_ERROR(cudaStreamSynchronize(stream));
     // Synchronize and measure best timing
@@ -421,8 +423,6 @@ namespace cytnx {
       printf("Number of tensor network slices = %ld\n", numSlices);
       printf("Tensor network contraction time (ms) = %.3f\n", minTimeCUTENSORNET * 1000.f);
     }
-    HANDLE_ERROR(cutensornetDestroySliceGroup(sliceGroup));
-    // HANDLE_ERROR(cutensornetDestroyContractionPlan(plan));
   }
 
   void cutensornet::QueryFlopCount() {
@@ -432,20 +432,6 @@ namespace cytnx {
       handle, optimizerInfo, CUTENSORNET_CONTRACTION_OPTIMIZER_INFO_FLOP_COUNT, &flops,
       sizeof(flops)));
   }
-
-  // free resources
-  void cutensornet::freePlan() { HANDLE_ERROR(cutensornetDestroyContractionPlan(plan)); }
-  void cutensornet::freeOptimizer() {
-    HANDLE_ERROR(cutensornetDestroyContractionOptimizerInfo(optimizerInfo));
-    HANDLE_ERROR(cutensornetDestroyContractionOptimizerConfig(optimizerConfig));
-  }
-  void cutensornet::freeWorkspaceDescriptor() {
-    HANDLE_ERROR(cutensornetDestroyWorkspaceDescriptor(workDesc));
-  }
-  void cutensornet::freeNetworkDescriptor() {
-    HANDLE_ERROR(cutensornetDestroyNetworkDescriptor(descNet));
-  }
-  void cutensornet::freeHandle() { HANDLE_ERROR(cutensornetDestroy(handle)); }
   #endif
 #endif
 }  // namespace cytnx
