@@ -112,7 +112,7 @@
         <link refid="Symmetry_8hpp"/>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -287,6 +287,9 @@
       <node id="9">
         <label>array</label>
       </node>
+      <node id="26">
+        <label>atomic</label>
+      </node>
       <node id="36">
         <label>backend/Scalar.hpp</label>
       </node>
@@ -300,12 +303,9 @@
         <label>boost/checked_delete.hpp</label>
       </node>
       <node id="29">
-        <label>boost/detail/atomic_count.hpp</label>
-      </node>
-      <node id="27">
         <label>boost/smart_ptr/intrusive_ptr.hpp</label>
       </node>
-      <node id="26">
+      <node id="25">
         <label>cassert</label>
       </node>
       <node id="3">
@@ -341,7 +341,7 @@
       <node id="21">
         <label>memory</label>
       </node>
-      <node id="25">
+      <node id="27">
         <label>ostream</label>
       </node>
       <node id="44">

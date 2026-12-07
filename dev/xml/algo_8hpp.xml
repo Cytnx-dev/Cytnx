@@ -140,6 +140,9 @@
       <node id="9">
         <label>array</label>
       </node>
+      <node id="24">
+        <label>atomic</label>
+      </node>
       <node id="32">
         <label>backend/Scalar.hpp</label>
       </node>
@@ -153,12 +156,9 @@
         <label>boost/checked_delete.hpp</label>
       </node>
       <node id="27">
-        <label>boost/detail/atomic_count.hpp</label>
-      </node>
-      <node id="25">
         <label>boost/smart_ptr/intrusive_ptr.hpp</label>
       </node>
-      <node id="24">
+      <node id="23">
         <label>cassert</label>
       </node>
       <node id="3">
@@ -188,7 +188,7 @@
       <node id="18">
         <label>iostream</label>
       </node>
-      <node id="23">
+      <node id="25">
         <label>ostream</label>
       </node>
       <node id="17">

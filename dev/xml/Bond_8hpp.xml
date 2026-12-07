@@ -106,11 +106,11 @@
       <node id="27">
         <label>intrusive_ptr_base.hpp</label>
         <link refid="intrusive__ptr__base_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
@@ -123,13 +123,13 @@
       <node id="9">
         <label>array</label>
       </node>
+      <node id="29">
+        <label>atomic</label>
+      </node>
       <node id="30">
         <label>boost/checked_delete.hpp</label>
       </node>
       <node id="31">
-        <label>boost/detail/atomic_count.hpp</label>
-      </node>
-      <node id="29">
         <label>boost/smart_ptr/intrusive_ptr.hpp</label>
       </node>
       <node id="28">
