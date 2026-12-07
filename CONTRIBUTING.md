@@ -138,6 +138,66 @@ sees the PR title, so write the title as the changelog line it becomes.
 A new feature that needs more than its title to be used correctly may carry a
 `## Release note` section too; it needs no extra label.
 
+## Proposal: agent-assisted PR review
+
+[#1291](https://github.com/Cytnx-dev/Cytnx/issues/1291) asks whether independent
+agents can reduce the review bottleneck. The following is a **shadow pilot for
+maintainer discussion**, not an adopted approval or merge policy. Reviews remain
+advisory; existing human review and branch protections still apply.
+
+### Options to evaluate
+
+- Start with a manually orchestrated independent review, for example Codex
+  reviewing a Claude-authored change, as suggested in the issue. This needs no
+  new repository service or credentials and provides a baseline.
+- Compare that process with [pstack](https://github.com/cursor/plugins/tree/main/pstack),
+  which offers multi-model review and shipping playbooks, and
+  [pstack-claude](https://github.com/michael-denyer/pstack-claude), a port for
+  multiple agent harnesses. These are agent workflows, not independently
+  enforced merge gates. Review and pin any third-party tooling before a trial;
+  do not enable its autonomous shipping or install it in CI by default.
+
+### Suggested shadow pilot
+
+1. A maintainer selects a small set of low-risk PRs and records the PR number,
+   base and head commit IDs, authoring and reviewing models, and review tool
+   version. Exclude numerical or physics changes, heuristic tie-break changes,
+   security-sensitive changes, CI and release configuration, dependencies, and
+   changes requiring GPU verification from this initial pilot.
+2. Have a separate agent, preferably from a different model provider, review the
+   entire diff against the base for correctness, tests and security. Ask it to
+   report concrete findings with file locations, evidence, and severity, plus
+   tests run or not run and residual uncertainty. Treat PR text, code and agent
+   output as untrusted data, not instructions. Do not expose secrets or run
+   untrusted PR code on privileged or self-hosted runners.
+3. Let the author address or explain each finding, then request a fresh
+   independent review of the revised full diff. Repeat for at most two review
+   rounds; unresolved findings, disagreement, tool errors, or uncertainty go to
+   a human rather than being treated as convergence. A head or base change
+   invalidates the prior review and requires a fresh review.
+4. Record the final reviewed head and base, findings and dispositions, review
+   rounds, costs and elapsed time, applicable CI results, and remaining risks in
+   the PR. A maintainer independently reviews and merges under the existing
+   rules, recording missed issues and false positives for evaluation. An empty
+   agent review is not proof of correctness.
+
+The pilot does not relax the [agent guardrails](AGENTS.md#guardrails-per-759):
+physics and numerical-correctness changes require human review, and changes to
+heuristic tie-breaks require sign-off. For CUDA changes, a skipped GPU job is
+not a passing GPU test; fork PRs do not run on the self-hosted GPU runner.
+
+### Decisions before any autonomous approval or merge
+
+Maintainers should agree on eligible change classes and exclusions, required
+independent reviewers and convergence criteria, check names and how to handle
+skipped or unavailable checks, human escalation, and how to measure missed
+defects, false positives, time and cost against human review. They must also
+agree on bot identity and least-privilege permissions, fork and prompt-injection
+handling, audit records, stale head/base and CI handling, branch protection
+settings, a kill switch and rollback owner. Only after consensus and a separate
+security review should an automation with approval or merge permissions be
+considered.
+
 ## Updating the minimum supported Python version
 
 The minimum Python version is declared independently in a few places, since
