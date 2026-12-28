@@ -25,9 +25,9 @@ namespace cytnx {
     /// @param length Number of elements in the vector.
     /// @param max_block_length Upper bound on the length passed to one @p nrm2 call; positive.
     template <class Real, class T>
-    Real BlockedNrm2(Real (*nrm2)(const blas_int*, const T*, const blas_int*), const T* data,
-                     int64_t length,
-                     blas_int max_block_length = std::numeric_limits<blas_int>::max()) {
+    Real blocked_nrm2(Real (*nrm2)(const blas_int*, const T*, const blas_int*), const T* data,
+                      int64_t length,
+                      blas_int max_block_length = std::numeric_limits<blas_int>::max()) {
       const blas_int increment = 1;
       Real norm = 0;
       for (int64_t offset = 0; offset < length;) {
