@@ -88,8 +88,8 @@ namespace cytnx {
       template <class T>
       class RepeatedOnesStorage : public Storage_base {
        public:
-        explicit RepeatedOnesStorage(cytnx_uint64 length) : element_count(length) {
-          const std::size_t bytes = length * sizeof(T);
+        explicit RepeatedOnesStorage(int64_t length) : element_count(length) {
+          const std::size_t bytes = static_cast<std::size_t>(length) * sizeof(T);
           mapped_bytes = (bytes + kChunkBytes - 1) / kChunkBytes * kChunkBytes;
           const int file = memfd_create("cytnx_repeated_ones", 0);
           if (file < 0) return;
@@ -125,14 +125,14 @@ namespace cytnx {
 
        private:
         static constexpr std::size_t kChunkBytes = std::size_t{1} << 26;
-        cytnx_uint64 element_count;
+        int64_t element_count;
         std::size_t mapped_bytes = 0;
         char *mapping = nullptr;
         bool mapping_succeeded = false;
       };
 
       template <class T>
-      void expect_norm_of_ones(cytnx_uint64 length) {
+      void expect_norm_of_ones(int64_t length) {
         auto *ones = new RepeatedOnesStorage<T>(length);
         const boost::intrusive_ptr<Storage_base> owner(ones);
         const Storage storage(owner);
@@ -145,7 +145,7 @@ namespace cytnx {
 
       // The first length that does not fit in a 32-bit BLAS integer (#1294). One dtype is enough
       // here: every dtype goes through blocked_nrm2, whose block lengths are tested above.
-      TEST(LongVectorNormTest, Float) { expect_norm_of_ones<cytnx_float>(cytnx_uint64{1} << 31); }
+      TEST(LongVectorNormTest, Float) { expect_norm_of_ones<cytnx_float>(int64_t{1} << 31); }
 #endif  // __linux__
 
     }  // namespace
