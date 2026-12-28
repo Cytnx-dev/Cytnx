@@ -5,6 +5,8 @@
 [submodule "thirdparty/doxygen-awesome-css"]
 	path = thirdparty/doxygen-awesome-css
 	url = https://github.com/jothepro/doxygen-awesome-css.git
+# Mirror of https://gitlab.inria.fr/solverstack/morse_cmake.git. Keep its master
+# branch identical to upstream; put local changes on another branch.
 [submodule "cmake_modules/morse_cmake"]
 	path = cmake_modules/morse_cmake
-	url = https://gitlab.inria.fr/solverstack/morse_cmake.git
+	url = https://github.com/Cytnx-dev/morse_cmake.git
