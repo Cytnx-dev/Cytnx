@@ -1,5 +1,6 @@
 #include "Norm_internal.hpp"
 #include "backend/utils_internal_interface.hpp"
+#include "utils/checked_cast.hpp"
 #include "utils/utils.hpp"
 #include "backend/lapack_wrapper.hpp"
 
@@ -9,36 +10,24 @@ namespace cytnx {
 
     /// Norm
     void Norm_internal_cd(void *out, const boost::intrusive_ptr<Storage_base> &Rin) {
-      double *od = static_cast<double *>(out);
-      cytnx_complex128 *_Rin = (cytnx_complex128 *)Rin->data();
-
-      blas_int incx = 1;
-      blas_int Len = Rin->size();
-      *od = dznrm2(&Len, _Rin, &incx);
+      *static_cast<double *>(out) =
+        BlockedNrm2(dznrm2, static_cast<const cytnx_complex128 *>(Rin->data()),
+                    internal::CheckedCastToInt64(Rin->size(), "Rin->size()"));
     }
     void Norm_internal_cf(void *out, const boost::intrusive_ptr<Storage_base> &Rin) {
-      float *od = static_cast<float *>(out);
-      cytnx_complex64 *_Rin = (cytnx_complex64 *)Rin->data();
-
-      blas_int incx = 1;
-      blas_int Len = Rin->size();
-      *od = scnrm2(&Len, _Rin, &incx);
+      *static_cast<float *>(out) =
+        BlockedNrm2(scnrm2, static_cast<const cytnx_complex64 *>(Rin->data()),
+                    internal::CheckedCastToInt64(Rin->size(), "Rin->size()"));
     }
     void Norm_internal_d(void *out, const boost::intrusive_ptr<Storage_base> &Rin) {
-      double *od = static_cast<double *>(out);
-      cytnx_double *_Rin = (cytnx_double *)Rin->data();
-
-      blas_int incx = 1;
-      blas_int Len = Rin->size();
-      *od = dnrm2(&Len, _Rin, &incx);
+      *static_cast<double *>(out) =
+        BlockedNrm2(dnrm2, static_cast<const cytnx_double *>(Rin->data()),
+                    internal::CheckedCastToInt64(Rin->size(), "Rin->size()"));
     }
     void Norm_internal_f(void *out, const boost::intrusive_ptr<Storage_base> &Rin) {
-      float *od = static_cast<float *>(out);
-      cytnx_float *_Rin = (cytnx_float *)Rin->data();
-
-      blas_int incx = 1;
-      blas_int Len = Rin->size();
-      *od = snrm2(&Len, _Rin, &incx);
+      *static_cast<float *>(out) =
+        BlockedNrm2(snrm2, static_cast<const cytnx_float *>(Rin->data()),
+                    internal::CheckedCastToInt64(Rin->size(), "Rin->size()"));
     }
 
   }  // namespace linalg_internal
