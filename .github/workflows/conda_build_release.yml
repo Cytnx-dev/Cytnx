@@ -40,6 +40,11 @@ jobs:
         # Install conda-build in base so `conda build` command is available.
         conda-build-version: "*"
 
+    - name: Install the anaconda.org upload client
+      # conda-build does not depend on anaconda-client, so the `anaconda`
+      # command the upload below runs has to be installed by name.
+      run: conda install -n base -y anaconda-client
+
     - name: Config Conda
       run: |
         echo "Config Conda---------------------------------"
