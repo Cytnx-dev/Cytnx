@@ -214,6 +214,8 @@ jobs:
             --exclude '.*example/.*'
 
       - name: Upload C++ coverage to Codecov
+        # Dependabot runs can't read Actions secrets, so CODECOV_TOKEN is empty.
+        if: ${{ github.actor != 'dependabot[bot]' }}
         uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f  # v6.0.2
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -225,6 +227,7 @@ jobs:
           verbose: true
 
       - name: Upload Python coverage to Codecov
+        if: ${{ github.actor != 'dependabot[bot]' }}
         uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f  # v6.0.2
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -236,7 +239,7 @@ jobs:
           verbose: true
 
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' }}
         uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f  # v6.0.2
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
