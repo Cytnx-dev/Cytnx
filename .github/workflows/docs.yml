@@ -22,25 +22,19 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
         with:
           fetch-depth: 0
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - name: Install Pixi
+        uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa  # v0.11.4
         with:
-          # uv releases before 0.13.5 trust the compromised eMudhra
-          # intermediate CA certificates. The checksum is that of
-          # uv-x86_64-unknown-linux-gnu.tar.gz, the archive this x86_64 runner
-          # downloads, so a substituted download fails the job instead of
-          # running. Must match `version`.
-          version: "0.13.5"
-          checksum: "f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f"
-          enable-cache: true
-      - name: Install dependencies
-        run: |
-          uv sync --python 3.10 --extra docs --no-install-project
-          sudo apt-get update && sudo apt-get install -y doxygen graphviz
+          # Releases before the requires-pixi floor in pixi.toml trust the
+          # compromised eMudhra intermediate CA certificates.
+          pixi-version: "v0.87.0"
+          environments: docs
+          # Fail rather than re-resolve when pixi.lock is out of date.
+          locked: true
       - name: Build API documentation
-        run: uv run --no-sync python docs/build_api_docs.py
+        run: pixi run --locked -e docs docs-api
       - name: Sphinx build
-        run: uv run --no-sync sphinx-build -M html docs/source docs/build
+        run: pixi run --locked -e docs docs-html
       - name: Compute deploy target
         id: target
         if: github.event_name == 'push'

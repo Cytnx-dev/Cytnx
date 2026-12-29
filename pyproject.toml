@@ -92,13 +92,6 @@ dev = [
     # since it only reads/reports and does not affect the stubs' content.
     "mypy",
 ]
-docs = [
-    "sphinx>=7.4.7",
-    "sphinxcontrib-bibtex>=2.6.2",
-    "sphinxcontrib-jquery>=4.1",
-    "sphinxbootstrap4theme>=0.6.0",
-    "furo>=2024.8.6",
-]
 
 [dependency-groups]
 # Build / release helpers (e.g. tools/prepare_nightly_release.py,

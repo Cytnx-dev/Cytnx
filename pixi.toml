@@ -416,3 +416,30 @@ args = [
 ]
 cmd = "tools\\activate_windows.bat python tools/run_pytest.py {{ preset }} {{ paths }} --doctest-modules"
 depends-on = [{ task = "install-python", args = ["{{ preset }}"] }]
+
+# The documentation build has its own environment: it does not build cytnx, and
+# it runs on a newer interpreter than the package minimum, because the Sphinx
+# releases that accept a patched docutils need one.
+[feature.docs.dependencies]
+python = "3.14.*"
+doxygen = "*"
+graphviz = "*"
+ca-certificates = ">=2026.10.19"
+
+# From PyPI because conda-forge's sphinx build caps docutils below the patched
+# release, a cap the PyPI metadata does not have.
+[feature.docs.pypi-dependencies]
+sphinx = ">=9.2"
+# Earlier releases are affected by GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
+docutils = ">=0.23.1"
+furo = ">=2024.8.6"
+sphinxcontrib-bibtex = ">=2.6.2"
+sphinxcontrib-jquery = ">=4.1"
+
+[feature.docs.tasks]
+docs-api = "python docs/build_api_docs.py"
+docs-html = "sphinx-build -M html docs/source docs/build"
+docs = { depends-on = ["docs-api", "docs-html"] }
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }
