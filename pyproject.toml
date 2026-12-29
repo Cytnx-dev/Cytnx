@@ -34,7 +34,7 @@ license-files = ["LICENSE"]
 # stubs with the new floor in the same PR (see CONTRIBUTING.md, "Regenerating
 # the Python type stubs"). See also CONTRIBUTING.md for the other places the
 # minimum version is declared.
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["tensor", "network", "physics"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",

@@ -142,7 +142,7 @@ See \link cytnx::linalg cytnx::linalg \endlink for further details
     \note The difference of initializer and generator is that initializer is used to initialize the Tensor, and generator generates a new Tensor.
 
 ## Installation
-    Cytnx publishes prebuilt Python wheels for CPython 3.9-3.14 on Linux
+    Cytnx publishes prebuilt Python wheels for CPython 3.11-3.15 (the 1.1.1 release: 3.9-3.14) on Linux
     (x86_64, aarch64) and macOS (Apple silicon and Intel). There is no native
     Windows wheel; use WSL.
 

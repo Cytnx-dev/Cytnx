@@ -34,7 +34,8 @@ Install with Pixi
     Pin the Python version. A bare ``pixi add python`` takes the newest
     CPython conda-forge offers, which is already past the newest Python Cytnx
     builds wheels for; the resolve then fails, reporting that it needs
-    ``cp315`` while Cytnx publishes only ``cp39`` through ``cp314``. Any
+    a CPython that Cytnx publishes only for the versions listed in
+    `Supported platforms`_. Any
     version in `Supported platforms`_ works, and ``3.12`` is a safe default.
 
     Adding Cytnx before any Python at all fails differently, with
@@ -111,7 +112,9 @@ Python, and create it with a Python version from `Supported platforms`_:
 
 Supported platforms
 ********************
-The released wheels cover CPython 3.9 through 3.14 on:
+Cytnx requires CPython 3.11 or newer, and wheels built from this source tree
+cover CPython 3.11 through 3.15. The 1.1.1 release on PyPI covers CPython 3.9
+through 3.14. Wheels are built on:
 
 .. list-table::
     :header-rows: 1

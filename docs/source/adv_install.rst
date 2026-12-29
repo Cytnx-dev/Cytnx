@@ -39,7 +39,7 @@ Which versions can be used depends on the GPU; see :ref:`gpu-version-support`.
 
 [Python API]
 
-* python >= 3.10
+* python >= 3.11
 * pybind11 >= 3.0.0
 * python-graphviz
 * graphviz
