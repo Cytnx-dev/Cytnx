@@ -53,7 +53,9 @@ requirements:
     - pip >=23.1
     - scikit-build-core
     - pybind11
-    - boost >=1.82.0
+    # Cytnx uses only header-only Boost; the `boost` metapackage adds
+    # Boost.Python, which limits the Python versions the recipe can resolve.
+    - libboost-devel >=1.82.0
     - blas=*=mkl            # [x86]
     - blas=*=openblas       # [not x86]
     - gtest
@@ -61,7 +63,6 @@ requirements:
   run:
     - python
     - numpy >=1.18
-    - boost >=1.82.0
     - python-graphviz
     - graphviz
     - blas=*=mkl            # [x86]
