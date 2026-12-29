@@ -150,9 +150,11 @@ none of them can import it from a single source:
   is plain YAML and is read by conda-build *before* `meta.yaml` is rendered,
   so it cannot import the bound from `pyproject.toml` the way `meta.yaml`
   does for the package version.
+- **`pixi.toml`** — the `python` pin under `[dependencies]`, which is also the
+  interpreter the committed stubs are generated with. Run `pixi lock` after.
 - **`docs/source/adv_install.rst`** — the `python >= X.Y` requirement.
 
-When raising (or lowering) the minimum, update all three. There is no
+When raising (or lowering) the minimum, update all four. There is no
 automated check for this — please grep for the old version string (e.g.
 `3.9`) across the repository before opening the PR to catch anything missed.
 

@@ -21,7 +21,9 @@ requires-pixi = ">=0.82.1"
 # linux-aarch64 and osx-arm64 from the workspace entirely; a target table adds
 # dependencies on one platform without restricting anything.
 [dependencies]
-python = "3.10.*"
+# The minimum version cytnx supports: the committed type stubs are generated
+# with it. Must match requires-python in pyproject.toml.
+python = "3.11.*"
 # The floor excludes the CA bundles that still trust the compromised eMudhra
 # intermediate CA certificates. OpenSSL-based tools in this environment, git
 # among them, verify HTTPS against this package.
@@ -44,6 +46,13 @@ arpack = { version = ">=3.9,<4", build = "nompi_*" }
 libboost-devel = "*"
 gtest = "*"
 gmock = "*"
+# The floors exclude the releases whose CA bundle still trusts the
+# compromised eMudhra intermediate CA certificates: pip vendors its own copy
+# of certifi, and pre-commit installs its hooks with the pip that virtualenv
+# embeds in each hook environment.
+pip = ">=26.2.2"
+pre-commit = "*"
+virtualenv = ">=21.14.12"
 # find_package(benchmark REQUIRED) under RUN_BENCHMARKS=ON, which the configure
 # task turns on so a build tree never needs reconfiguring to run benchmarks.
 benchmark = "*"
@@ -81,18 +90,6 @@ liblapacke = { version = ">=3.9,<4", build = "*openblas" }
 # arrive with `pip install --editable .[dev]`, which the install-python task
 # runs -- pyproject.toml stays the single source of truth for them.
 pybind11 = "==3.0.4"
-
-# The floors exclude the releases whose CA bundle still trusts the
-# compromised eMudhra intermediate CA certificates: pip vendors its own copy
-# of certifi, and pre-commit installs its hooks with the pip that virtualenv
-# embeds in each hook environment. pip and virtualenv come from PyPI because
-# conda-forge builds those releases only for Python 3.11 and later, while
-# [dependencies] pins 3.10. pre-commit comes from PyPI too, because
-# conda-forge's pre-commit depends on conda-forge's virtualenv and would pull
-# in an older one.
-pip = ">=26.2.2"
-pre-commit = "*"
-virtualenv = ">=21.14.12"
 
 # Intel MKL is x86-only, which is why these are three target tables rather than
 # one shared entry: the mkl-* presets are buildable on x86 and simply are not
@@ -185,16 +182,14 @@ CMAKE_GENERATOR = "Ninja"
 [target.osx-64.activation.env]
 MKLROOT = "$CONDA_PREFIX"
 
+# The CUDA finders in CMakeLists.txt require explicit roots inside this
+# environment's site-packages, whose path carries the interpreter version, so
+# a script derives them.
+[target.linux-64.activation]
+scripts = ["tools/activate_linux.sh"]
+
 [target.linux-64.activation.env]
 MKLROOT = "$CONDA_PREFIX"
-# The CUDA finders in CMakeLists.txt require these roots explicitly. The wheels
-# unpack into this environment's site-packages; the interpreter version in the
-# path is the one [dependencies] pins.
-CUDA_HOME = "$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13"
-CUDAToolkit_ROOT = "$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13"
-CUDACXX = "$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13/bin/nvcc"
-CUTENSOR_ROOT = "$CONDA_PREFIX/lib/python3.10/site-packages/cutensor"
-CUQUANTUM_ROOT = "$CONDA_PREFIX/lib/python3.10/site-packages/cuquantum"
 # ASan needs more help under a debug-*-cuda preset than under a CPU one:
 # protect_shadow_gap=0 because the CUDA runtime maps into ASan's shadow gap,
 # and replace_intrin=0 because its intrinsic replacements break CUDA's own
@@ -333,7 +328,7 @@ cmd = "rm -rf build/{{ preset }}"
 # time, so configure can depend on it even for a CPU preset that will not use
 # the result.
 [target.linux-64.tasks]
-prepare-cuda = "bash tools/prepare_cuda_layout.sh $CONDA_PREFIX/lib/python3.10/site-packages"
+prepare-cuda = "bash tools/prepare_cuda_layout.sh $CYTNX_SITE_PACKAGES"
 
 [target.linux-64.tasks.configure]
 args = [{ arg = "preset", default = "openblas-cpu" }]
@@ -416,3 +411,30 @@ args = [
 ]
 cmd = "tools\\activate_windows.bat python tools/run_pytest.py {{ preset }} {{ paths }} --doctest-modules"
 depends-on = [{ task = "install-python", args = ["{{ preset }}"] }]
+
+# The documentation build has its own environment: it does not build cytnx, and
+# it runs on a newer interpreter than the package minimum, because the Sphinx
+# releases that accept a patched docutils need one.
+[feature.docs.dependencies]
+python = "3.14.*"
+doxygen = "*"
+graphviz = "*"
+ca-certificates = ">=2026.10.19"
+
+# From PyPI because conda-forge's sphinx build caps docutils below the patched
+# release, a cap the PyPI metadata does not have.
+[feature.docs.pypi-dependencies]
+sphinx = ">=9.2"
+# Earlier releases are affected by GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
+docutils = ">=0.23.1"
+furo = ">=2024.8.6"
+sphinxcontrib-bibtex = ">=2.6.2"
+sphinxcontrib-jquery = ">=4.1"
+
+[feature.docs.tasks]
+docs-api = "python docs/build_api_docs.py"
+docs-html = "sphinx-build -M html docs/source docs/build"
+docs = { depends-on = ["docs-api", "docs-html"] }
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }

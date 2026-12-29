@@ -34,7 +34,7 @@ license-files = ["LICENSE"]
 # stubs with the new floor in the same PR (see CONTRIBUTING.md, "Regenerating
 # the Python type stubs"). See also CONTRIBUTING.md for the other places the
 # minimum version is declared.
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["tensor", "network", "physics"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -91,13 +91,6 @@ dev = [
     # CONTRIBUTING.md's stub regeneration section); not itself version-locked
     # since it only reads/reports and does not affect the stubs' content.
     "mypy",
-]
-docs = [
-    "sphinx>=7.4.7",
-    "sphinxcontrib-bibtex>=2.6.2",
-    "sphinxcontrib-jquery>=4.1",
-    "sphinxbootstrap4theme>=0.6.0",
-    "furo>=2024.8.6",
 ]
 
 [dependency-groups]

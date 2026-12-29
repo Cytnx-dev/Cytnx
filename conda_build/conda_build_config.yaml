@@ -1,7 +1,11 @@
+# Each entry names the standard CPython build: a bare version also matches
+# free-threaded and release-candidate builds. 3.11 and 3.12 use the
+# "_cpython" build suffix on conda-forge, 3.13 and later "_cp3XY".
 python:
-  - 3.10
-  - 3.11
-  - 3.12
-  - 3.13
+  - "3.11.* *_cpython"
+  - "3.12.* *_cpython"
+  - "3.13.* *_cp313"
+  - "3.14.* *_cp314"
+  - "3.15.* *_cp315"
 pin_run_as_build:
   python: x.x

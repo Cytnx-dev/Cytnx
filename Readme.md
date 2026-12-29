@@ -57,7 +57,8 @@ pip install cytnx
 > pixi add --pypi cytnx --index https://pypi.anaconda.org/cytnx-nightly-wheels/simple
 > ```
 
-Wheels cover CPython 3.9-3.14 on Linux (x86_64, aarch64) and macOS (Apple
+Cytnx requires CPython 3.11 or newer. Wheels cover CPython 3.11-3.15 (the 1.1.1
+release: 3.9-3.14) on Linux (x86_64, aarch64) and macOS (Apple
 silicon and Intel). There is no native Windows wheel; use WSL. The CUDA build
 is a separate `cytnx-cuda` package, currently published on the nightly index
 for Linux x86_64 only.

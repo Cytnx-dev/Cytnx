@@ -34,7 +34,7 @@ Usage
 
 By default the extension is auto-discovered under ``build/`` for the running
 interpreter's ABI; pass ``--extension`` to point at a specific ``.so``/``.pyd``.
-Run the script with the lowest supported interpreter (Python 3.10+) so the
+Run the script with the lowest supported interpreter (Python 3.11+) so the
 emitted syntax stays parseable everywhere the package is installed.
 """
 

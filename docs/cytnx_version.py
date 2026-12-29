@@ -26,9 +26,8 @@ VERSION_CMAKE = REPO_ROOT / "version.cmake"
 # Same pattern as the ``regex`` in pyproject.toml's
 # ``[tool.scikit-build.metadata.version]`` block, which scikit-build-core uses
 # to read the package version, so the docs accept exactly the version.cmake
-# the package build accepts. It is copied rather than read from pyproject.toml
-# because the docs build runs on Python 3.10, which has no ``tomllib``;
-# pytests/release_tools_test.py fails if the two copies diverge.
+# the package build accepts. pytests/release_tools_test.py fails if the two
+# copies diverge.
 VERSION_CMAKE_REGEX = r"""set\(\w+?VERSION_MAJOR\s+(?P<major>\d+)\)
 set\(\w+?VERSION_MINOR\s+(?P<minor>\d+)\)
 set\(\w+?VERSION_PATCH\s+(?P<patch>\d+)\)
